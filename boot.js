@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261127-190036' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261127-192309' // меняется при каждой сборке → у посетителей база заменяется новой
   const DATA = '/home/pyodide/data'
   const realFetch = window.fetch.bind(window)
   const ls = {
@@ -21,8 +21,8 @@
     #demo-loader .bar i{display:block;height:100%;width:0;background:#2f6fde;transition:width .3s}
     #demo-loader .err{color:#b42318;white-space:pre-wrap;text-align:left;font-size:13px}
     #demo-badge{position:fixed;left:8px;bottom:8px;z-index:99998;font:12px system-ui,sans-serif;
-      background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9}
-    #demo-badge button{font:inherit;color:#1d4ed8;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
+      background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9;max-width:calc(100vw - 16px);box-sizing:border-box}
+    #demo-badge button{font:inherit;line-height:inherit;display:inline;color:#1d4ed8;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
     #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
     @media (prefers-color-scheme: dark){#demo-loader{background:#16191d;color:#e6e8eb}#demo-loader .bar{background:#2c3138}}`
   document.head.appendChild(css)
