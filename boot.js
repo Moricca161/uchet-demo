@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261127-182528' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261127-183953' // меняется при каждой сборке → у посетителей база заменяется новой
   const DATA = '/home/pyodide/data'
   const realFetch = window.fetch.bind(window)
   const ls = {
