@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261127-184629' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261127-185141' // меняется при каждой сборке → у посетителей база заменяется новой
   const DATA = '/home/pyodide/data'
   const realFetch = window.fetch.bind(window)
   const ls = {
@@ -23,6 +23,7 @@
     #demo-badge{position:fixed;left:8px;bottom:8px;z-index:99998;font:12px system-ui,sans-serif;
       background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9}
     #demo-badge button{font:inherit;color:#1d4ed8;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
+    #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
     @media (prefers-color-scheme: dark){#demo-loader{background:#16191d;color:#e6e8eb}#demo-loader .bar{background:#2c3138}}`
   document.head.appendChild(css)
   const loader = document.createElement('div')
@@ -120,7 +121,14 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     if (!target) return realFetch(input, init)
     await ready
     const req = new Request(new URL(input instanceof Request ? input.url : String(input), location.href), init)
-    const body = new Uint8Array(await req.arrayBuffer())
+    let body = new Uint8Array(await req.arrayBuffer())
+    if (target.path === '/api/login' && req.method === 'POST') { // демо: пароль, скопированный с плашки с пробелом, тоже подходит
+      try {
+        const j = JSON.parse(new TextDecoder().decode(body))
+        j.login = String(j.login || '').trim(); j.password = String(j.password || '').trim()
+        body = new TextEncoder().encode(JSON.stringify(j))
+      } catch { /* не JSON — как есть */ }
+    }
     const headers = [...req.headers]
     if (cookie) headers.push(['cookie', cookie])
     const res = await handle(req.method, target.path, target.query, py.toPy(headers), py.toPy(body))
@@ -183,11 +191,19 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
   function addBadge() {
     const b = document.createElement('div')
     b.id = 'demo-badge'
-    b.innerHTML = 'Демо · вход <b>demo_admin</b> / <b>demo2026</b> · данные вымышленные, видны только вам' +
-      '<button type="button">Сбросить</button>'
+    b.innerHTML = 'Демо · вход <button type="button" class="fill" title="Подставить в форму входа"><b>demo_admin</b> / ' +
+      '<b>demo2026</b></button> · данные вымышленные, видны только вам<button type="button" class="reset">Сбросить</button>'
     b.title = 'Другие роли (пароль тот же): demo_ruk, demo_geo, demo_buh, demo_podr, demo_admotd, demo_proekt, ' +
       'demo_zem_ruk, demo_zem, demo_view'
-    b.querySelector('button').onclick = () => {
+    b.querySelector('.fill').onclick = () => { // заполнить поля формы входа (React: через родной setter + событие input)
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+      const fill = (el, v) => { if (el) { set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })) } }
+      fill(document.querySelector('.login input[autocomplete="username"]'), 'demo_admin')
+      fill(document.querySelector('.login input[type="password"], .login input[autocomplete="current-password"]'), 'demo2026')
+      const btn = document.querySelector('.login button.primary')
+      if (btn) btn.focus()
+    }
+    b.querySelector('.reset').onclick = () => {
       if (!confirm('Вернуть демо-базу к исходному виду? Ваши изменения в этом браузере пропадут.')) return
       ls.set('uchet-demo-version', 'reset')
       location.reload()
