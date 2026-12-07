@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-design2-particles' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261207-design2-light-loader' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
   const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
@@ -56,11 +56,10 @@
     const canvas = loader.querySelector('.brand-motion')
     const fallback = loader.querySelector('.brand-fallback')
     const context = canvas.getContext('2d')
-    const width = 520, height = 260, count = 1800
-    const assemble = 860, hold = 720, disperse = 600
+    const width = 520, height = 260, count = 360
+    const assemble = 520, hold = 460, disperse = 350
     const cycle = assemble + hold + disperse
-    const firstSwap = cycle + assemble
-    let active = true, frame, start
+    let active = true, frame, start, lastDraw = -Infinity, lastLogo = -1
     const stop = () => {
       active = false
       cancelAnimationFrame(frame)
@@ -76,81 +75,78 @@
       const targets = (logo) => {
         const scale = Math.min(328 / logo.naturalWidth, 170 / logo.naturalHeight)
         const w = logo.naturalWidth * scale, h = logo.naturalHeight * scale
+        const x0 = (width - w) / 2, y0 = (height - h) / 2
         pixels.clearRect(0, 0, width, height)
-        pixels.drawImage(logo, (width - w) / 2, (height - h) / 2, w, h)
+        pixels.drawImage(logo, x0, y0, w, h)
         const rgba = pixels.getImageData(0, 0, width, height).data
         const data = []
-        for (let y = 0; y < height; y += 2) {
-          for (let x = 0; x < width; x += 2) {
-            const i = (y * width + x) * 4
-            if (rgba[i + 3] < 105) continue
-            const light = (rgba[i] + rgba[i + 1] + rgba[i + 2]) / 3
-            const lift = light < 80 ? (80 - light) * 1.28 : 0
-            const channel = (offset) => Math.min(255, Math.round(rgba[i + offset] * 0.91 + lift + 15))
-            data.push({ x, y, color: 'rgb(' + channel(0) + ',' + channel(1) + ',' + channel(2) + ')' })
+        for (let y = 0; y < height; y += 3) {
+          for (let x = 0; x < width; x += 3) {
+            if (rgba[(y * width + x) * 4 + 3] > 105) data.push({ x, y })
           }
         }
-        // Равномерно распределяем точки по контуру независимо от размера логотипа.
-        return data.length ? Array.from({ length: count }, (_, i) => data[Math.floor(i * data.length / count)]) : []
+        const points = data.length ? Array.from({ length: count }, (_, i) => data[Math.floor(i * data.length / count)]) : []
+        return { logo, x: x0, y: y0, w, h, points }
       }
 
       const images = Array.from(fallback.querySelectorAll('img'))
       Promise.all(images.map((img) => img.decode())).then(() => {
         if (!active || reduced.matches || !loader.isConnected || !pixels) return
         const shapes = images.map(targets)
-        if (shapes.some((shape) => !shape.length)) return
-        const ratio = Math.min(window.devicePixelRatio || 1, 2)
-        canvas.width = width * ratio
-        canvas.height = height * ratio
-        context.scale(ratio, ratio)
+        if (shapes.some((shape) => !shape.points.length)) return
+        canvas.width = width
+        canvas.height = height
         const cloud = Array.from({ length: count }, (_, i) => {
           const angle = i * 2.39996323
           const r = Math.sqrt((i + 1) / count)
-          return {
-            x: width / 2 + Math.cos(angle) * r * 252, y: height / 2 + Math.sin(angle) * r * 119,
-            bend: Math.sin(angle * 2) * (12 + 30 * r), radius: 0.66 + (i % 7) * 0.125,
-          }
+          return { x: width / 2 + Math.cos(angle) * r * 240, y: height / 2 + Math.sin(angle) * r * 110 }
         })
         const ease = (n) => n * n * (3 - 2 * n)
-        const move = (a, b, amount) => a + (b - a) * amount
         const draw = (now) => {
           if (!active || reduced.matches) { stop(); return }
+          frame = requestAnimationFrame(draw)
+          if (now - lastDraw < 32) return
+          lastDraw = now
           start ??= now
           const elapsed = now - start
-          const shape = shapes[Math.floor(elapsed / cycle) % shapes.length]
+          const index = Math.floor(elapsed / cycle) % shapes.length
+          const shape = shapes[index]
           const local = elapsed % cycle
           const merged = local < assemble ? ease(local / assemble)
             : local < assemble + hold ? 1 : 1 - ease((local - assemble - hold) / disperse)
-          const arc = Math.sin(Math.PI * merged)
+          if (merged === 1 && lastLogo === index) return
+          lastLogo = merged === 1 ? index : -1
           context.clearRect(0, 0, width, height)
-          for (let i = 0; i < count; i++) {
-            const { x, y, bend, radius } = cloud[i]
-            const to = shape[i]
-            context.fillStyle = merged > 0.40 ? to.color : (i % 11 < 2 ? '#d9f9a4' : '#7bcbad')
-            context.globalAlpha = move(0.30 + (i % 9) * 0.052, 0.96, merged)
-            const px = move(x, to.x, merged) + arc * bend
-            const py = move(y, to.y, merged) + arc * bend * 0.42
-            const size = radius * move(1, 1.55, merged)
-            context.fillRect(px, py, size, size)
+          const logoAlpha = Math.max(0, (merged - 0.82) / 0.18)
+          if (merged < 1) {
+            context.fillStyle = '#9bdfbe'
+            context.globalAlpha = 0.80 * (1 - logoAlpha)
+            context.beginPath()
+            for (let i = 0; i < count; i++) {
+              const { x, y } = cloud[i]
+              const to = shape.points[i]
+              context.rect(x + (to.x - x) * merged, y + (to.y - y) * merged, 1.8, 1.8)
+            }
+            context.fill()
+          }
+          if (logoAlpha > 0) {
+            context.globalAlpha = logoAlpha
+            context.drawImage(shape.logo, shape.x, shape.y, shape.w, shape.h)
           }
           context.globalAlpha = 1
-          frame = requestAnimationFrame(draw)
         }
         canvas.hidden = false
         fallback.hidden = true
         frame = requestAnimationFrame(draw)
       }).catch(stop)
     }
-    return {
-      stop,
-      delay: () => active && start !== undefined && !reduced.matches ? Math.max(0, firstSwap + 250 - (performance.now() - start)) : 0,
-    }
+    return stop
   }
 
-  let animation
+  let stopAnimation
   const showLoader = () => {
     document.body.appendChild(loader)
-    animation = animateBrands()
+    stopAnimation = animateBrands()
   }
   document.body ? showLoader() : document.addEventListener('DOMContentLoaded', showLoader)
 
@@ -197,15 +193,13 @@ await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.w
 import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     handle = py.globals.get('bridge').handle
     step(100, 'Готово')
-    const hideLoader = () => { animation?.stop(); loader.remove() }
-    const wait = animation?.delay()
-    if (wait) setTimeout(hideLoader, wait)
-    else hideLoader()
+    stopAnimation?.()
+    loader.remove()
     addBadge()
   })()
   ready.catch((e) => {
     console.error(e)
-    animation?.stop()
+    stopAnimation?.()
     loader.querySelector('.box').insertAdjacentHTML('beforeend',
       '<p class="err"></p><p>Обновите страницу. Нужен современный браузер (Chrome, Edge, Firefox, Safari).</p>')
     loader.querySelector('.err').textContent = 'Не удалось запустить демо: ' + (e && e.message || e)
