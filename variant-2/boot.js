@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-design2-logo-flip' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261207-design2-logos-above' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
   const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
@@ -21,9 +21,10 @@
       background:radial-gradient(ellipse at 50% 43%,#16241f 0%,#0d1616 33%,#080d11 72%);
       color:#edf8f3;font:15px/1.5 system-ui,sans-serif;text-align:center;padding:16px}
     #demo-loader .box{width:min(100%,520px)}
-    #demo-loader .brands{display:grid;place-items:center;perspective:600px;
-      width:min(100%,300px);height:clamp(100px,28vw,142px);margin:0 auto 22px}
-    #demo-loader .brand{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain;backface-visibility:hidden}
+    #demo-loader .brands{position:relative;perspective:600px;overflow:hidden;overflow:clip;
+      width:min(100%,300px);height:clamp(104px,28vw,142px);margin:0 auto 32px}
+    #demo-loader .brand{position:absolute;inset:0;display:block;box-sizing:border-box;
+      width:100%;height:100%;padding:6px;object-fit:contain;backface-visibility:hidden}
     #demo-loader .brand-first{animation:uchet-flip-first 3s ease-in-out infinite}
     #demo-loader .brand-second{opacity:0;animation:uchet-flip-second 3s ease-in-out infinite;
       filter:drop-shadow(0 0 1.2px #becbc8)}
