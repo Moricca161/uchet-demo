@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-design2-light-loader' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261207-design2-visible-logos' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
   const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
@@ -21,10 +21,26 @@
       background:radial-gradient(ellipse at 50% 43%,#16241f 0%,#0d1616 33%,#080d11 72%);
       color:#edf8f3;font:15px/1.5 system-ui,sans-serif;text-align:center;padding:16px}
     #demo-loader .box{width:min(100%,520px)}
-    #demo-loader .brand-motion{display:block;width:100%;aspect-ratio:2}
-    #demo-loader .brand-fallback{height:clamp(100px,28vw,170px);display:flex;align-items:center;justify-content:center;gap:24px}
-    #demo-loader .brand-fallback img{width:34%;max-height:104px;object-fit:contain;filter:drop-shadow(0 0 12px #80f4c252)}
-    #demo-loader .brand-fallback[hidden],#demo-loader .brand-motion[hidden]{display:none}
+    #demo-loader .brands{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:clamp(8px,4vw,24px);width:min(100%,410px);margin:0 auto 22px}
+    #demo-loader .brand{position:relative;margin:0;padding:12px 8px 8px;border-radius:12px;
+      background:#f6faf8;color:#182722;box-shadow:0 5px 18px #0004}
+    #demo-loader .brand img{display:block;width:100%;height:clamp(58px,19vw,84px);object-fit:contain}
+    #demo-loader .brand figcaption{font-size:clamp(10px,2.7vw,12px);font-weight:600;margin-top:8px;overflow-wrap:anywhere}
+    #demo-loader .particles{position:absolute;inset:-20px 10%;pointer-events:none;opacity:0;
+      background:radial-gradient(circle,#b8f1c8 1.15px,transparent 1.9px) 0 0/19px 17px,
+        radial-gradient(circle,#77bd9f 0.9px,transparent 1.65px) 7px 4px/23px 21px;
+      animation:uchet-bridge-dots 2.8s ease-in-out infinite}
+    @keyframes uchet-bridge-dots{
+      0%{transform:translateX(-22%) scale(.48);opacity:.28}
+      21%{transform:translateX(-22%) scale(.65);opacity:.8}
+      46%{transform:translateX(0) scale(1.05);opacity:.65}
+      74%{transform:translateX(22%) scale(.6);opacity:.8}
+      100%{transform:translateX(22%) scale(.48);opacity:0}
+    }
+    #demo-loader .retry{margin:8px 0 0;padding:0;border:0;background:none;color:#b9efc8;
+      font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+    #demo-loader.load-error .particles{animation:none}
     #demo-loader .load-info{max-width:300px;margin:auto}
     #demo-loader .msg{color:#b2c4bf;font-size:13px;min-height:20px}
     #demo-loader .bar{height:2px;background:#334740;border-radius:2px;overflow:hidden;margin:12px 0 9px}
@@ -34,120 +50,35 @@
       background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9;max-width:calc(100vw - 16px);box-sizing:border-box}
     #demo-badge button{font:inherit;line-height:inherit;display:inline;color:#1d4ed8;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
     #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
-    @media (prefers-reduced-motion: reduce){#demo-loader .bar i{transition:none}}`
+    @media (prefers-reduced-motion: reduce){
+      #demo-loader .bar i{transition:none}
+      #demo-loader .particles{animation:none}
+    }`
   document.head.appendChild(css)
   const loader = document.createElement('div')
   loader.id = 'demo-loader'
-  loader.innerHTML = '<div class="box"><canvas class="brand-motion" aria-hidden="true" hidden></canvas>' +
-    '<div class="brand-fallback" aria-hidden="true"><img src="./logo/sga.png" alt="">' +
-    '<img src="./logo/stroitech.png" alt=""></div><div class="load-info"><b>Учёт объектов</b>' +
+  loader.innerHTML = '<div class="box"><div class="brands"><div class="particles" aria-hidden="true"></div>' +
+    '<figure class="brand"><img src="./logo/sga.png" fetchpriority="high" alt=""><figcaption>СтройГазАльянс</figcaption></figure>' +
+    '<figure class="brand"><img src="./logo/stroitech.png" fetchpriority="high" alt=""><figcaption>Стройтех</figcaption></figure></div>' +
+    '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
-    '<div class="msg" role="status">Загрузка…</div></div></div>'
+    '<div class="msg" role="status">Загрузка…</div>' +
+    '<button class="retry" type="button" hidden>Обновить страницу</button></div></div>'
   const bar = loader.querySelector('.bar')
   const message = loader.querySelector('.msg')
+  const retry = loader.querySelector('.retry')
+  retry.onclick = () => location.reload()
+  const slowLoad = setTimeout(() => {
+    message.textContent = 'Первый запуск может занять больше времени.'
+    retry.hidden = false
+  }, 18000)
   const step = (pct, msg) => {
     bar.firstElementChild.style.width = pct + '%'
     bar.setAttribute('aria-valuenow', pct)
     if (msg) message.textContent = msg
   }
 
-  function animateBrands() {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const canvas = loader.querySelector('.brand-motion')
-    const fallback = loader.querySelector('.brand-fallback')
-    const context = canvas.getContext('2d')
-    const width = 520, height = 260, count = 360
-    const assemble = 520, hold = 460, disperse = 350
-    const cycle = assemble + hold + disperse
-    let active = true, frame, start, lastDraw = -Infinity, lastLogo = -1
-    const stop = () => {
-      active = false
-      cancelAnimationFrame(frame)
-      canvas.hidden = true
-      fallback.hidden = false
-    }
-
-    if (context && !reduced.matches) {
-      const sample = document.createElement('canvas')
-      sample.width = width
-      sample.height = height
-      const pixels = sample.getContext('2d', { willReadFrequently: true })
-      const targets = (logo) => {
-        const scale = Math.min(328 / logo.naturalWidth, 170 / logo.naturalHeight)
-        const w = logo.naturalWidth * scale, h = logo.naturalHeight * scale
-        const x0 = (width - w) / 2, y0 = (height - h) / 2
-        pixels.clearRect(0, 0, width, height)
-        pixels.drawImage(logo, x0, y0, w, h)
-        const rgba = pixels.getImageData(0, 0, width, height).data
-        const data = []
-        for (let y = 0; y < height; y += 3) {
-          for (let x = 0; x < width; x += 3) {
-            if (rgba[(y * width + x) * 4 + 3] > 105) data.push({ x, y })
-          }
-        }
-        const points = data.length ? Array.from({ length: count }, (_, i) => data[Math.floor(i * data.length / count)]) : []
-        return { logo, x: x0, y: y0, w, h, points }
-      }
-
-      const images = Array.from(fallback.querySelectorAll('img'))
-      Promise.all(images.map((img) => img.decode())).then(() => {
-        if (!active || reduced.matches || !loader.isConnected || !pixels) return
-        const shapes = images.map(targets)
-        if (shapes.some((shape) => !shape.points.length)) return
-        canvas.width = width
-        canvas.height = height
-        const cloud = Array.from({ length: count }, (_, i) => {
-          const angle = i * 2.39996323
-          const r = Math.sqrt((i + 1) / count)
-          return { x: width / 2 + Math.cos(angle) * r * 240, y: height / 2 + Math.sin(angle) * r * 110 }
-        })
-        const ease = (n) => n * n * (3 - 2 * n)
-        const draw = (now) => {
-          if (!active || reduced.matches) { stop(); return }
-          frame = requestAnimationFrame(draw)
-          if (now - lastDraw < 32) return
-          lastDraw = now
-          start ??= now
-          const elapsed = now - start
-          const index = Math.floor(elapsed / cycle) % shapes.length
-          const shape = shapes[index]
-          const local = elapsed % cycle
-          const merged = local < assemble ? ease(local / assemble)
-            : local < assemble + hold ? 1 : 1 - ease((local - assemble - hold) / disperse)
-          if (merged === 1 && lastLogo === index) return
-          lastLogo = merged === 1 ? index : -1
-          context.clearRect(0, 0, width, height)
-          const logoAlpha = Math.max(0, (merged - 0.82) / 0.18)
-          if (merged < 1) {
-            context.fillStyle = '#9bdfbe'
-            context.globalAlpha = 0.80 * (1 - logoAlpha)
-            context.beginPath()
-            for (let i = 0; i < count; i++) {
-              const { x, y } = cloud[i]
-              const to = shape.points[i]
-              context.rect(x + (to.x - x) * merged, y + (to.y - y) * merged, 1.8, 1.8)
-            }
-            context.fill()
-          }
-          if (logoAlpha > 0) {
-            context.globalAlpha = logoAlpha
-            context.drawImage(shape.logo, shape.x, shape.y, shape.w, shape.h)
-          }
-          context.globalAlpha = 1
-        }
-        canvas.hidden = false
-        fallback.hidden = true
-        frame = requestAnimationFrame(draw)
-      }).catch(stop)
-    }
-    return stop
-  }
-
-  let stopAnimation
-  const showLoader = () => {
-    document.body.appendChild(loader)
-    stopAnimation = animateBrands()
-  }
+  const showLoader = () => document.body.appendChild(loader)
   document.body ? showLoader() : document.addEventListener('DOMContentLoaded', showLoader)
 
   // ---------- запуск Python ----------
@@ -188,18 +119,21 @@ shutil.copy('/home/pyodide/demo.db', '${DATA}/uchet.db')`)
       await sync(FS, false)
       ls.set('uchet-demo-version', DATA_VERSION)
     }
+    step(90, 'Запуск приложения…')
     await py.runPythonAsync(`import micropip, glob
 await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.whl')])
 import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     handle = py.globals.get('bridge').handle
     step(100, 'Готово')
-    stopAnimation?.()
+    clearTimeout(slowLoad)
     loader.remove()
     addBadge()
   })()
   ready.catch((e) => {
     console.error(e)
-    stopAnimation?.()
+    clearTimeout(slowLoad)
+    loader.classList.add('load-error')
+    retry.hidden = false
     loader.querySelector('.box').insertAdjacentHTML('beforeend',
       '<p class="err"></p><p>Обновите страницу. Нужен современный браузер (Chrome, Edge, Firefox, Safari).</p>')
     loader.querySelector('.err').textContent = 'Не удалось запустить демо: ' + (e && e.message || e)
