@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-design2-visible-logos' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261207-design2-logo-flip' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
   const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
@@ -21,26 +21,26 @@
       background:radial-gradient(ellipse at 50% 43%,#16241f 0%,#0d1616 33%,#080d11 72%);
       color:#edf8f3;font:15px/1.5 system-ui,sans-serif;text-align:center;padding:16px}
     #demo-loader .box{width:min(100%,520px)}
-    #demo-loader .brands{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:clamp(8px,4vw,24px);width:min(100%,410px);margin:0 auto 22px}
-    #demo-loader .brand{position:relative;margin:0;padding:12px 8px 8px;border-radius:12px;
-      background:#f6faf8;color:#182722;box-shadow:0 5px 18px #0004}
-    #demo-loader .brand img{display:block;width:100%;height:clamp(58px,19vw,84px);object-fit:contain}
-    #demo-loader .brand figcaption{font-size:clamp(10px,2.7vw,12px);font-weight:600;margin-top:8px;overflow-wrap:anywhere}
-    #demo-loader .particles{position:absolute;inset:-20px 10%;pointer-events:none;opacity:0;
-      background:radial-gradient(circle,#b8f1c8 1.15px,transparent 1.9px) 0 0/19px 17px,
-        radial-gradient(circle,#77bd9f 0.9px,transparent 1.65px) 7px 4px/23px 21px;
-      animation:uchet-bridge-dots 2.8s ease-in-out infinite}
-    @keyframes uchet-bridge-dots{
-      0%{transform:translateX(-22%) scale(.48);opacity:.28}
-      21%{transform:translateX(-22%) scale(.65);opacity:.8}
-      46%{transform:translateX(0) scale(1.05);opacity:.65}
-      74%{transform:translateX(22%) scale(.6);opacity:.8}
-      100%{transform:translateX(22%) scale(.48);opacity:0}
+    #demo-loader .brands{display:grid;place-items:center;perspective:600px;
+      width:min(100%,300px);height:clamp(100px,28vw,142px);margin:0 auto 22px}
+    #demo-loader .brand{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain;backface-visibility:hidden}
+    #demo-loader .brand-first{animation:uchet-flip-first 3s ease-in-out infinite}
+    #demo-loader .brand-second{opacity:0;animation:uchet-flip-second 3s ease-in-out infinite;
+      filter:drop-shadow(0 0 1.2px #becbc8)}
+    @keyframes uchet-flip-first{
+      0%,26%,100%{transform:rotateY(0deg);opacity:1}
+      37%{transform:rotateY(90deg);opacity:0}
+      94%{transform:rotateY(-90deg);opacity:0}
+    }
+    @keyframes uchet-flip-second{
+      0%,37%{transform:rotateY(-90deg);opacity:0}
+      48%,83%{transform:rotateY(0deg);opacity:1}
+      94%,100%{transform:rotateY(90deg);opacity:0}
     }
     #demo-loader .retry{margin:8px 0 0;padding:0;border:0;background:none;color:#b9efc8;
       font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
-    #demo-loader.load-error .particles{animation:none}
+    #demo-loader .retry[hidden]{display:none}
+    #demo-loader.load-error .brand{animation:none}
     #demo-loader .load-info{max-width:300px;margin:auto}
     #demo-loader .msg{color:#b2c4bf;font-size:13px;min-height:20px}
     #demo-loader .bar{height:2px;background:#334740;border-radius:2px;overflow:hidden;margin:12px 0 9px}
@@ -52,14 +52,14 @@
     #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
     @media (prefers-reduced-motion: reduce){
       #demo-loader .bar i{transition:none}
-      #demo-loader .particles{animation:none}
+      #demo-loader .brand{animation:none}
     }`
   document.head.appendChild(css)
   const loader = document.createElement('div')
   loader.id = 'demo-loader'
-  loader.innerHTML = '<div class="box"><div class="brands"><div class="particles" aria-hidden="true"></div>' +
-    '<figure class="brand"><img src="./logo/sga.png" fetchpriority="high" alt=""><figcaption>СтройГазАльянс</figcaption></figure>' +
-    '<figure class="brand"><img src="./logo/stroitech.png" fetchpriority="high" alt=""><figcaption>Стройтех</figcaption></figure></div>' +
+  loader.innerHTML = '<div class="box"><div class="brands" aria-hidden="true">' +
+    '<img class="brand brand-first" src="./logo/sga.png" fetchpriority="high" alt="">' +
+    '<img class="brand brand-second" src="./logo/stroitech.png" fetchpriority="high" alt=""></div>' +
     '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
     '<div class="msg" role="status">Загрузка…</div>' +
