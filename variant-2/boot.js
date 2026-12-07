@@ -3,8 +3,9 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-design2' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261207-design2-customer' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
+  const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
   const storageKey = (key) => variant ? key + '-variant-2' : key
   const realFetch = window.fetch.bind(window)
@@ -65,7 +66,7 @@
     FS.mkdirTree(DATA)
     FS.mount(FS.filesystems.IDBFS, {}, DATA)
     await sync(FS, true)
-    const fresh = ls.get('uchet-demo-version') !== VERSION || !FS.analyzePath(DATA + '/uchet.db').exists
+    const fresh = ls.get('uchet-demo-version') !== DATA_VERSION || !FS.analyzePath(DATA + '/uchet.db').exists
     if (fresh) { // первый вход, новая сборка или «Сбросить» — чистая демо-база
       py.runPython(`import shutil, os
 for n in os.listdir('${DATA}'):
@@ -75,7 +76,7 @@ shutil.copy('/home/pyodide/demo.db', '${DATA}/uchet.db')`)
       cookie = ''
       ls.set('uchet-demo-cookie', null)
       await sync(FS, false)
-      ls.set('uchet-demo-version', VERSION)
+      ls.set('uchet-demo-version', DATA_VERSION)
     }
     await py.runPythonAsync(`import micropip, glob
 await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.whl')])
