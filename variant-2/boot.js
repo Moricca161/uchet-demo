@@ -26,8 +26,7 @@
     #demo-loader .brand{position:absolute;inset:0;display:block;box-sizing:border-box;
       width:100%;height:100%;padding:6px;object-fit:contain;backface-visibility:hidden}
     #demo-loader .brand-first{animation:uchet-flip-first 3s ease-in-out infinite}
-    #demo-loader .brand-second{opacity:0;animation:uchet-flip-second 3s ease-in-out infinite;
-      filter:drop-shadow(0 0 1.2px #becbc8)}
+    #demo-loader .brand-second{opacity:0;animation:uchet-flip-second 3s ease-in-out infinite}
     @keyframes uchet-flip-first{
       0%,26%,100%{transform:rotateY(0deg);opacity:1}
       37%{transform:rotateY(90deg);opacity:0}
@@ -59,8 +58,8 @@
   const loader = document.createElement('div')
   loader.id = 'demo-loader'
   loader.innerHTML = '<div class="box"><div class="brands" aria-hidden="true">' +
-    '<img class="brand brand-first" src="./logo/sga.svg" fetchpriority="high" alt="">' +
-    '<img class="brand brand-second" src="./logo/stroitech.svg" fetchpriority="high" alt=""></div>' +
+    '<img class="brand brand-first" src="./logo/sga.svg?v=2" fetchpriority="high" alt="">' +
+    '<img class="brand brand-second" src="./logo/stroitech.svg?v=2" fetchpriority="high" alt=""></div>' +
     '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
     '<div class="msg" role="status">Загрузка…</div>' +
