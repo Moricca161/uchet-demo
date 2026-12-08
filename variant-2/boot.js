@@ -59,8 +59,8 @@
   const loader = document.createElement('div')
   loader.id = 'demo-loader'
   loader.innerHTML = '<div class="box"><div class="brands" aria-hidden="true">' +
-    '<img class="brand brand-first" src="./logo/sga.png" fetchpriority="high" alt="">' +
-    '<img class="brand brand-second" src="./logo/stroitech.png" fetchpriority="high" alt=""></div>' +
+    '<img class="brand brand-first" src="./logo/sga.svg" fetchpriority="high" alt="">' +
+    '<img class="brand brand-second" src="./logo/stroitech.svg" fetchpriority="high" alt=""></div>' +
     '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
     '<div class="msg" role="status">Загрузка…</div>' +
