@@ -43,8 +43,10 @@
     #demo-loader.load-error .brand{animation:none}
     #demo-loader .load-info{max-width:300px;margin:auto}
     #demo-loader .msg{color:#b2c4bf;font-size:13px;min-height:20px}
-    #demo-loader .bar{height:2px;background:#334740;border-radius:2px;overflow:hidden;margin:12px 0 9px}
-    #demo-loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#50ae99,#c8f480);transition:width .3s}
+    #demo-loader .bar{container-type:inline-size;height:6px;box-sizing:border-box;background:#212124;border:1px solid #303036;border-radius:3px;overflow:hidden;margin:12px 0 9px}
+    #demo-loader .bar i{display:block;height:100%;width:0;
+      background:var(--flame,linear-gradient(90deg,#F6C52B,#F08A24 24%,#E2414F 50%,#8E4B9E 74%,#3F64B0)) 0 0/100cqw 100% no-repeat;
+      transition:width .45s ease-out}
     #demo-loader .err{color:#ffb6a8;white-space:pre-wrap;text-align:left;font-size:13px}
     #demo-badge{position:fixed;left:8px;bottom:8px;z-index:99998;font:12px system-ui,sans-serif;
       background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9;max-width:calc(100vw - 16px);box-sizing:border-box}
