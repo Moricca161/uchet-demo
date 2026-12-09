@@ -3,7 +3,7 @@
 // в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261208-design2-dogaz-vg' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261209-design2-igdi' // меняется при каждой сборке → у посетителей база заменяется новой
   const variant = '2' === '2'
   const DATA_VERSION = variant ? '20261207-design2' : VERSION
   const DATA = variant ? '/home/pyodide/data-variant-2' : '/home/pyodide/data'
