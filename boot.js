@@ -1,16 +1,11 @@
 // Демо сайта учёта на GitHub Pages: настоящий сервер (FastAPI, backend/app) работает в браузере через Pyodide.
 // Все запросы к /api/… перехватываются здесь и уходят в Python без сети. База и загруженные файлы —
-// в IndexedDB этого браузера: у каждого посетителя своя копия, другие люди её не видят.
+// в памяти вкладки до перезагрузки.
 (() => {
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
-  const VERSION = '20261207-vg1' // меняется при каждой сборке → у посетителей база заменяется новой
+  const VERSION = '20261209-demo-temporary'
   const DATA = '/home/pyodide/data'
   const realFetch = window.fetch.bind(window)
-  const ls = {
-    get: (k) => { try { return localStorage.getItem(k) } catch { return null } },
-    set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch { /* нет хранилища */ } },
-  }
-
   // ---------- экран загрузки и плашка «Демо» ----------
   const css = document.createElement('style')
   css.textContent = `
@@ -38,8 +33,7 @@
   document.body ? showLoader() : document.addEventListener('DOMContentLoaded', showLoader)
 
   // ---------- запуск Python ----------
-  const sync = (FS, populate) => new Promise((ok, bad) => FS.syncfs(populate, (e) => (e ? bad(e) : ok())))
-  let py, handle, saveTimer
+  let py, handle
   const ready = (async () => {
     step(5)
     await new Promise((ok, bad) => {
@@ -61,20 +55,8 @@
     const FS = py.FS
     py.unpackArchive(zip, 'zip', { extractDir: '/home/pyodide' })
     FS.mkdirTree(DATA)
-    FS.mount(FS.filesystems.IDBFS, {}, DATA)
-    await sync(FS, true)
-    const fresh = ls.get('uchet-demo-version') !== VERSION || !FS.analyzePath(DATA + '/uchet.db').exists
-    if (fresh) { // первый вход, новая сборка или «Сбросить» — чистая демо-база
-      py.runPython(`import shutil, os
-for n in os.listdir('${DATA}'):
-    p = os.path.join('${DATA}', n)
-    shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
-shutil.copy('/home/pyodide/demo.db', '${DATA}/uchet.db')`)
-      cookie = ''
-      ls.set('uchet-demo-cookie', null)
-      await sync(FS, false)
-      ls.set('uchet-demo-version', VERSION)
-    }
+    py.runPython(`import shutil
+shutil.copyfile('/home/pyodide/demo.db', '${DATA}/uchet.db')`)
     await py.runPythonAsync(`import micropip, glob
 await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.whl')])
 import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
@@ -90,14 +72,8 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     loader.querySelector('.err').textContent = 'Не удалось запустить демо: ' + (e && e.message || e)
   })
 
-  // сохранить базу в IndexedDB вскоре после изменений
-  const scheduleSave = () => {
-    clearTimeout(saveTimer)
-    saveTimer = setTimeout(() => sync(py.FS, false).catch((e) => console.warn('demo save', e)), 400)
-  }
-
-  // ---------- cookie сессии (сервер ставит httponly-cookie, здесь — своё хранилище) ----------
-  let cookie = ls.get('uchet-demo-cookie') || ''
+  // ---------- cookie сессии в памяти вкладки ----------
+  let cookie = ''
   const takeCookie = (v) => {
     const [pair, ...attrs] = v.split(';')
     const gone = attrs.some((a) => /^\s*max-age\s*=\s*0\s*$/i.test(a)) ||
@@ -106,7 +82,6 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     const jar = new Map(cookie ? cookie.split('; ').map((c) => [c.split('=')[0], c]) : [])
     gone ? jar.delete(name.trim()) : jar.set(name.trim(), pair.trim())
     cookie = [...jar.values()].join('; ')
-    ls.set('uchet-demo-cookie', cookie || null)
   }
 
   // ---------- перехват запросов к /api/ ----------
@@ -136,7 +111,6 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     res.destroy()
     const out = new Headers()
     for (const [k, v] of hdrs) k.toLowerCase() === 'set-cookie' ? takeCookie(v) : out.append(k, v)
-    if (req.method !== 'GET' && req.method !== 'HEAD') scheduleSave()
     const empty = status === 204 || status === 304 || req.method === 'HEAD'
     return new Response(empty ? null : data, { status, headers: out })
   }
@@ -192,7 +166,7 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     const b = document.createElement('div')
     b.id = 'demo-badge'
     b.innerHTML = 'Демо · вход <button type="button" class="fill" title="Подставить в форму входа"><b>demo_admin</b> / ' +
-      '<b>demo2026</b></button> · данные вымышленные, видны только вам<button type="button" class="reset">Сбросить</button>'
+      '<b>demo2026</b></button> · изменения до перезагрузки<button type="button" class="reset">Сбросить</button>'
     b.title = 'Другие роли (пароль тот же): demo_ruk, demo_geo, demo_buh, demo_podr, demo_admotd, demo_proekt, ' +
       'demo_zem_ruk, demo_zem, demo_view'
     b.querySelector('.fill').onclick = () => { // заполнить поля формы входа (React: через родной setter + событие input)
@@ -204,8 +178,7 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
       if (btn) btn.focus()
     }
     b.querySelector('.reset').onclick = () => {
-      if (!confirm('Вернуть демо-базу к исходному виду? Ваши изменения в этом браузере пропадут.')) return
-      ls.set('uchet-demo-version', 'reset')
+      if (!confirm('Сбросить тестовые изменения в этой вкладке?')) return
       location.reload()
     }
     document.body.appendChild(b)
