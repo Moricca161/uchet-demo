@@ -1,0 +1,67 @@
+/* Демо 2. Сохраняем исходные цвета, порядок и типографику. */
+:root { --action-h: 36px; --glint: .86; --sheen: .42; --veil: 72%; }
+html[data-theme="dark"] { --glint: .22; --sheen: .08; --veil: 82%; }
+@media (max-width:999px) { :root { --action-h:40px } }
+@media (max-width:720px) { :root { --action-h:44px } }
+
+@media (min-width:1000px) {
+  html:not(.side-min) .top nav a {
+    height:auto; min-height:40px; padding-block:8px;
+    white-space:normal; overflow-wrap:anywhere; line-height:1.35;
+  }
+  html:not(.side-min) .top nav a:is(.navsub,.navsub2) { min-height:36px }
+}
+main.wide .filters > :is(button,input[type=search],select),
+main.wide .igdi-form .rowbtns > button {
+  min-height:var(--action-h); max-width:100%; min-width:0;
+}
+main.wide .filters > button, main.wide .igdi-form .rowbtns > button {
+  padding:6px 14px; white-space:normal; overflow-wrap:anywhere; line-height:20px;
+}
+main.wide .filters select.xl-firm { max-width:min(100%,260px) }
+main.wide .igdi-form .rowbtns { display:flex; flex-wrap:wrap; gap:8px }
+main.wide .igdi-form .rowbtns > * { margin-left:0 }
+.modal:has(.igdi-form) { grid-template-columns:minmax(0,1fr) }
+.modal-box:has(.igdi-form), .igdi-form > *, .igdi-form :is(select,input,textarea) { min-width:0; max-width:100% }
+@media(max-width:720px) {
+  main.wide .filters > button { padding-inline:10px }
+  main.wide .filters > input[type=search] { flex-basis:100% }
+  main.wide .igdi-form .rowbtns button { flex:1 1 112px }
+  .top nav a { min-height:40px }
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .top, .login-screen .login, .modal-box .igdi-form, .multi-filter-options, table.xl td.xl-editing .xl-btns {
+    background:
+      radial-gradient(ellipse at 0 0, rgb(255 255 255 / var(--sheen)), transparent 52%),
+      linear-gradient(135deg, var(--orange-soft), transparent 30% 72%, var(--blue-soft)),
+      color-mix(in srgb,var(--surface) var(--veil),transparent);
+    -webkit-backdrop-filter:blur(22px) saturate(155%);
+    backdrop-filter:blur(22px) saturate(155%);
+    box-shadow:inset 1px 1px 1px rgb(255 255 255 / var(--glint)),
+      inset -1px -1px 2px rgb(255 255 255 / var(--sheen)),var(--shadow-lg);
+  }
+  .top nav a.on, main.wide .filters button, .igdi-form .rowbtns button, .login button.primary {
+    background-image:linear-gradient(165deg,#fff3,transparent 52%,#fff1);
+    box-shadow:inset 0 1px 1px #ffffff42,inset 0 -1px 1px #0001,var(--shadow-sm);
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .top, .login-screen .login, .modal-box .igdi-form, .multi-filter-options, table.xl td.xl-editing .xl-btns {
+    background:var(--surface); backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+}
+/* Служебная плашка демо не должна перекрывать кнопки профиля и диалогов. */
+@media(min-width:1000px) {
+  body:has(#demo-badge) .top { padding-bottom:40px }
+}
+body:has(.modal) #demo-badge { visibility:hidden }
+@media(max-width:720px) {
+  main.wide .filters > select { flex:1 1 100%; max-width:100% }
+  main.wide .filters > select.xl-firm { max-width:100% }
+}
+/* На узком экране две закреплённые колонки (570 px) закрывают действия в строках. */
+@media(max-width:720px) {
+  main.wide table.xl:not(.xl-inst,.xl-tablets) :is(tbody td,thead tr:first-child th):nth-child(-n+2) {
+    left:auto; box-shadow:none;
+  }
+}
