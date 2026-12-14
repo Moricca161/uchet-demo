@@ -60,8 +60,8 @@ main .multi-filter-options {position:static;max-width:100%;min-width:0;margin-to
 .panel.ctl:has(>table),.panel:has(>table.rep) {overflow-x:auto}
 .modal {grid-template-columns:minmax(0,1fr);padding:clamp(12px,4vw,36px) clamp(12px,3vw,24px);overscroll-behavior:contain}
 .modal-box {overflow-wrap:anywhere}
-html:not([data-theme="dark"]) .cmt-box-head > b {min-width:0;overflow-wrap:anywhere}
-html:not([data-theme="dark"]) .cmt-box-head > .linkbtn {flex:none;white-space:nowrap}
+html .cmt-box-head > b {min-width:0;overflow-wrap:anywhere}
+html .cmt-box-head > .linkbtn {flex:none;white-space:nowrap}
 .task-form,.cmt-box {grid-template-columns:minmax(0,1fr)}
 .modal-box .rowbtns,.modal-box .task-files {display:flex;flex-wrap:wrap;gap:8px;white-space:normal}
 .modal-box .rowbtns>* {margin:0}
