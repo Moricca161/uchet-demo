@@ -47,3 +47,20 @@
 .dx-mail .chk:has(:checked){background:var(--orange-soft)}
 .dx-mail input[type=checkbox]{flex-shrink:0;accent-color:var(--accent)}
 @media(max-width:600px){.dx-step .stage-body,.dx-new,.dx-record{padding:10px}.dx-step .stage-substeps{padding-left:6px}.stages-head .progress{min-width:68px}}
+
+.dx-linked{padding:14px;margin:12px 0;border-radius:14px;border:1px solid var(--line);background:rgba(135,148,174,.07);backdrop-filter:blur(14px);min-width:0}
+.dx-linked .dx-row{justify-content:space-between;flex-wrap:wrap}
+.dx-linked .dx-areas{display:flex;flex-wrap:wrap;gap:6px;max-height:144px;overflow:auto}
+.dx-linked .dx-areas a{display:flex;align-items:center;padding:6px 12px;min-height:36px;border-radius:10px;border:1px solid var(--line);color:inherit;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+.dx-linked .dx-areas a:hover,.dx-linked .dx-areas a:focus-visible{border-color:#f38b34}
+.dx-layer select{max-width:100%;min-width:0}.dx-layer article a{overflow-wrap:anywhere}
+.dx-drawing.leaflet-container{cursor:crosshair}.dx-drawing .leaflet-overlay-pane .leaflet-interactive{pointer-events:none}
+
+.dx-step .chk,.dx-new .chk{display:flex;align-items:center;gap:8px;margin:10px 0;white-space:normal}
+.dx-step .chk input,.dx-new .chk input{width:18px;height:18px;min-height:0;flex:none}
+.dx-twrap{container-type:inline-size;margin-top:12px}
+.dx-twrap .dx-approvals{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse}
+.dx-twrap .dx-approvals :is(th,td){text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+.dx-twrap .dx-approvals :is(input:not([type=checkbox]),button,.tag){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto}
+.dx-twrap .dx-approvals .tag{margin-top:8px}
+@container(max-width:760px){.dx-twrap .dx-approvals thead{display:none}.dx-twrap .dx-approvals,.dx-twrap .dx-approvals tbody{display:block}.dx-twrap .dx-approvals tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border:1px solid var(--line);border-radius:12px;margin:10px 0}.dx-twrap .dx-approvals td{display:block;min-width:0;border:0}.dx-twrap .dx-approvals td:before{display:none}}

@@ -106,7 +106,15 @@ shutil.copyfile('/home/pyodide/demo.db', '${DATA}/uchet.db')`)
     await py.runPythonAsync(`import micropip, glob
 await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.whl')])
 import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
-    if (variant) py.runPython('bridge.load_balance_holders()')
+    if (variant) window.demoJoId = String(py.runPython(`
+bridge.load_balance_holders()
+import sqlite3, contextlib
+def seed_jo():
+    name = 'ООО "ЖИЛИЩНЫЙ ОТВЕТ"'
+    with contextlib.closing(sqlite3.connect('${DATA}/uchet.db')) as db, db:
+        db.execute("INSERT INTO firm(name,kind) VALUES (?,?) ON CONFLICT(name) DO NOTHING", (name, 'балансодержатель'))
+        return db.execute("SELECT id FROM firm WHERE name=?", (name,)).fetchone()[0]
+seed_jo()`))
     handle = py.globals.get('bridge').handle
     // Только предустановленные бланки. Данные не выполняются как код.
     const renderLetter = py.runPython(`
