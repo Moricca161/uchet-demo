@@ -299,3 +299,53 @@ html:not([data-theme="dark"]) .ro-parts label {white-space:normal;overflow-wrap:
     box-shadow:inset 0 2px 4px var(--lens-depth),inset 0 -1px var(--lens-reflex),0 1px var(--lens-reflex);
   }
 }
+
+/* Длинные реестры и настройки профиля · демо 2 */
+main .list-title ~ table.list :is(td,th){white-space:normal;overflow-wrap:anywhere}
+main .list-title ~ table.list td:first-child .sub{display:block;max-width:none;white-space:normal;overflow:visible}
+main .list-title ~ table.list .tag{white-space:normal;height:auto}
+@media(min-width:721px){
+ main .list-title ~ table.list th:first-child{width:26%}
+ main .list-title ~ table.list td:last-child{white-space:nowrap}
+}
+main table.xl td.xl-narrow,main table.xl.xl-tablets tbody td.xl-cell{white-space:normal;overflow-wrap:anywhere}
+main table.xl:not(.xl-tablets,.xl-inst) :is(td,th).xl-narrow:nth-child(5){min-width:110px}
+main :is(.xlwrap,.scroll.pipe){scroll-padding-top:72px;scroll-margin-top:calc(var(--top-h) + 10px);max-height:calc(100dvh - var(--top-h) - 96px)}
+main table.xl thead{position:sticky;top:0;z-index:3;background:var(--surface-2)}
+main table.xl thead tr th,main table.xl thead tr.xl-sub th{top:auto}
+main table.xl.xl-tablets tbody td:nth-child(7){min-width:145px;max-width:180px}
+.dx-mail{scroll-margin-top:calc(var(--top-h) + 10px)}
+main .ptable .sticky:first-child{width:156px;min-width:156px;max-width:156px;white-space:normal;overflow-wrap:anywhere}
+main .ptable .sticky.s2{left:156px}
+@media(max-width:999px){
+ main table.xl:not(.xl-inst,.xl-tablets) :is(tbody td,thead tr:first-child th):nth-child(2){left:auto;box-shadow:none}
+}
+@media(max-width:720px){
+ main .ptable .sticky.s2,main table.xl:is(.xl-inst,.xl-tablets) :is(tbody td,thead tr:first-child th):first-child{left:auto;box-shadow:none}
+ main .ptable th.s2{z-index:2}
+ main .ptable td.s2{position:static}
+ main .ptable .sticky:first-child{width:148px;min-width:148px;max-width:148px}
+ main .ptable .pbar{width:118px}
+ main .ptable .pname{max-width:165px;white-space:normal;overflow-wrap:anywhere}
+ main .ptable .s2{min-width:178px}
+}
+.pf-info{min-width:0}
+.pf-info .dx-mail{container-type:inline-size;margin:24px 0;padding:clamp(12px,1.4vw,22px);border:1px solid var(--line);border-radius:16px}
+.dx-mail h2{margin:0 0 6px}
+.dx-mail p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.dx-mail .dx-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.dx-mail .dx-topics .chk{margin:0;padding:12px;min-height:60px;gap:12px;line-height:1.4;background-color:color-mix(in srgb,var(--surface) 66%,transparent)}
+.dx-mail .dx-topics .chk:has(:checked){background:var(--orange-soft);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.dx-mail .dx-topics input[type=checkbox]{width:17px;height:17px;min-height:0;margin:0}
+.dx-mail .dx-topics span{overflow-wrap:anywhere}
+.dx-mail .dx-row{margin:0;padding-top:14px;border-top:1px solid var(--line);gap:8px}
+.dx-mail .dx-row .primary{margin-left:auto}
+.dx-mail .sub,.dx-mail [role=status]:not(:empty){display:block;margin:10px 0 0}
+@container(max-width:740px){.dx-mail .dx-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:510px){
+ .dx-mail .dx-topics{grid-template-columns:1fr;gap:8px}
+ .dx-mail .dx-topics .chk{min-height:48px}
+ .dx-mail .dx-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dx-mail .dx-row button{min-width:0;height:auto;white-space:normal;overflow-wrap:anywhere}
+ .dx-mail .dx-row .primary{grid-column:1/-1;width:100%}
+}
