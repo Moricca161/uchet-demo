@@ -1,4 +1,9 @@
 /* Только демо 2. Высоты управляются общей переменной из glass.css. */
+/* На коротких экранах свободное место остаётся над подвалом. */
+body:has(#root > .top) {
+  display:flex; flex-direction:column; min-height:100vh; min-height:100dvh;
+}
+body:has(#root > .top) #root {flex:1 0 auto;min-width:0}
 body:has(.top) #demo-badge {
   position:static; display:block; width:fit-content; margin:12px auto;
   max-width:calc(100% - 24px); text-align:center;
