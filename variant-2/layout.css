@@ -152,6 +152,16 @@ html[data-theme=dark] .stage-selector button.on {color:var(--on-primary)}
 
 .pf-form > *, .pf-form label > *, .pf-head > * {min-width:0;max-width:100%}
 .pf-head {gap:8px;flex-wrap:wrap}
+/* В таблице пользователей оставляем место для ссылки на профиль и прав доступа. */
+html:not([data-theme="dark"]) table.rep:has(.ro-parts) td.rowbtns {
+  white-space:normal;min-width:154px;
+}
+html:not([data-theme="dark"]) table.rep:has(.ro-parts) td.rowbtns > * {
+  display:flex;width:fit-content;max-width:100%;margin:0;overflow-wrap:anywhere;
+}
+html:not([data-theme="dark"]) table.rep:has(.ro-parts) td.rowbtns > * + * {margin-top:6px}
+html:not([data-theme="dark"]) .ro-parts {min-width:120px}
+html:not([data-theme="dark"]) .ro-parts label {white-space:normal;overflow-wrap:anywhere}
 .pf-form :is(input,select) {min-height:var(--action-h);width:100%}
 @media (max-width:720px) {
   .pf-form {grid-template-columns:minmax(0,1fr)}
@@ -183,6 +193,11 @@ html[data-theme=dark] .stage-selector button.on {color:var(--on-primary)}
       box-shadow:var(--glass-edge), 0 0 0 1px #344c7014,0 12px 32px #344c7012;
       -webkit-backdrop-filter:blur(22px) saturate(155%);
       backdrop-filter:blur(22px) saturate(155%);
+    }
+    /* Всплывающие уведомления перекрывают заголовки под закреплённым меню. */
+    html:not([data-theme="dark"]) .top .panel.bell-list {
+      background:var(--glass-face),linear-gradient(130deg,#fff3e8,#fff 48%,#e9f1ff);
+      box-shadow:var(--glass-edge),0 10px 24px #20395426;
     }
     /* Не создаём новый контейнер для вложенных диалогов и закреплённых колонок. */
     html:not([data-theme="dark"]) :where(.panel,.stage,.newobj,.doc,.fold,.drop,.slotbox,
