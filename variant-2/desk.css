@@ -30,3 +30,20 @@
  .mappage .map-box,.dx-plan{height:56dvh;min-height:310px}
  .dx .dx-preview{padding:14px}
 }
+.jo-name{position:absolute;display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#142236ed;color:white;border:1px solid #ffffff99;border-radius:6px;box-shadow:0 1px 5px #0005;font:600 11px/18px system-ui;padding:1px 6px;max-width:170px;text-overflow:ellipsis;overflow:hidden}
+.jo-anchor{pointer-events:none}
+.jo-tip{max-width:min(260px,65vw);white-space:normal;overflow-wrap:anywhere}
+.dx-layer input[type=search]{margin-bottom:8px}
+.dx-layer .chk,.dx-mail .chk{display:flex;align-items:center;gap:8px;white-space:normal}
+.dx-new{order:10;flex:1 0 100%;width:100%;margin:0}
+.dx-add{min-height:var(--action-h)}
+.dx-step fieldset{border:0;min-width:0;padding:0;margin:0}
+.dx-step .stage-name{min-width:0;overflow-wrap:anywhere;flex:1 1 152px;text-align:left}
+.dx-step .chev{margin-left:auto}
+.dx-step .dx-row button{overflow-wrap:anywhere}
+.dx-record{margin-top:12px}
+.dx-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.dx-mail .chk{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:var(--action-h);cursor:pointer}
+.dx-mail .chk:has(:checked){background:var(--orange-soft)}
+.dx-mail input[type=checkbox]{flex-shrink:0;accent-color:var(--accent)}
+@media(max-width:600px){.dx-step .stage-body,.dx-new,.dx-record{padding:10px}.dx-step .stage-substeps{padding-left:6px}.stages-head .progress{min-width:68px}}
