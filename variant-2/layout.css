@@ -156,3 +156,58 @@ html[data-theme=dark] .stage-selector button.on {color:var(--on-primary)}
 @media (max-width:720px) {
   .pf-form {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Светлое стекло. Фон виден сквозь панели, но не сквозь закреплённые ячейки. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  @media not (prefers-reduced-transparency:reduce) {
+    html:not([data-theme="dark"]) {
+      --glass-edge: inset 0 1px 1px #fff, inset 1px 0 1px #ffffffc9,
+        inset 0 -2px 3px #56739e12, 0 5px 16px #2c456310;
+      --glass-face: linear-gradient(132deg,#ffffffda, #ffffff35 35%, #ffffff15 68%, #ffffff84);
+      --glass-shine: linear-gradient(170deg,#ffffff38,transparent 52%,#ffffff0d);
+    }
+    html:not([data-theme="dark"]) body,
+    html:not([data-theme="dark"]) #root::before {
+      background-image:
+        radial-gradient(ellipse 66% 64% at 0% 3%, #ffb87c57, transparent 82%),
+        radial-gradient(ellipse 58% 72% at 100% 85%, #82afff52, transparent 84%),
+        linear-gradient(125deg,#fff8f1, #f8f9fc 49%, #edf4ff);
+      background-attachment:fixed;
+    }
+    html:not([data-theme="dark"]) :is(.top,.login-screen .login,.panel.card-side,.modal-box.panel,
+      .modal-box .igdi-form,.multi-filter-options,.rstage-pick,.bmap-found,.saveinput .si-btns,
+      table.xl td.xl-editing .xl-btns) {
+      background:var(--glass-face),
+        linear-gradient(135deg,#ffd4ac54,transparent 36% 62%,#9fbffd47), #ffffffa6;
+      border-color:#ffffffda;
+      box-shadow:var(--glass-edge), 0 0 0 1px #344c7014,0 12px 32px #344c7012;
+      -webkit-backdrop-filter:blur(22px) saturate(155%);
+      backdrop-filter:blur(22px) saturate(155%);
+    }
+    /* Не создаём новый контейнер для вложенных диалогов и закреплённых колонок. */
+    html:not([data-theme="dark"]) :where(.panel,.stage,.newobj,.doc,.fold,.drop,.slotbox,
+      .actline.edit,.kpis>div,.ccard,.fc-person,.sd-pay,.cmt,.inst-add-page,.xlwrap,
+      .scroll.pipe,.scroll>table,table.list,table.rep,.bcol,.task-chat .msg:not(.own)) {
+      background:var(--glass-face),#ffffff99;
+      box-shadow:var(--glass-edge);
+    }
+    html:not([data-theme="dark"]) :is(.stage,.ccard,.kpis>div):not(:has(.modal)) {
+      -webkit-backdrop-filter:blur(14px) saturate(130%);
+      backdrop-filter:blur(14px) saturate(130%);
+    }
+    html:not([data-theme="dark"]) :is(.tabs button,.tabs .tabbtn,.filters button,
+      .deptswitch button,.rowbtns button,.stages-head button,.btnlike,.fchip,.chips .chip,
+      .zrow .chip,.btn,button.primary,.top nav a.on,.task-chat .msg.own,:where(#demo-badge)):not(:focus-visible) {
+      background-image:var(--glass-shine);
+      box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 2px #31456817,0 2px 5px #273b5512;
+    }
+    html:not([data-theme="dark"]) :is(input:not([type]),input[type="text"],input[type="search"],
+      input[type="password"],input[type="date"],input[type="number"],select,textarea):not(:focus,:disabled) {
+      box-shadow:inset 0 1px 3px #344c7012,0 1px 1px #ffffffd9;
+    }
+    html:not([data-theme="dark"]) :is(.filters,.tabs,.deptswitch,.rowbtns,.stages-head)
+      button:not(.on,.primary,.active,.link,.ghost,:hover,:disabled) {
+      background:var(--glass-face),#ffffff9c;
+    }
+  }
+}
