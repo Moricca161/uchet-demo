@@ -228,3 +228,74 @@ html:not([data-theme="dark"]) .ro-parts label {white-space:normal;overflow-wrap:
     }
   }
 }
+
+/* Общая оптика для обоих режимов. Размеры и цвета состояний задаёт компонент. */
+@media screen and (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
+  html {
+    --lens-rim:#ffffffed; --lens-reflex:#ffffff94; --lens-shade:#344c701c;
+    --lens-glow:#ffffff94; --lens-tint:#a0bde916; --lens-depth:#20375912;
+    --lens-polish:#ffffff50; --lens-end:#ffffff25;
+  }
+  html[data-theme=dark] {
+    --lens-rim:#ffffff40; --lens-reflex:#ffffff19; --lens-shade:#0004;
+    --lens-glow:#ffffff12; --lens-tint:#9abfff0d; --lens-depth:#0003;
+    --lens-polish:#ffffff21; --lens-end:#ffffff0b;
+  }
+  html[data-theme] :is(button,.btnlike,.tabbtn,.top nav a),html[data-theme] {
+    --lens-panel:radial-gradient(ellipse at 2% -10%,var(--lens-glow),transparent 55%),
+      linear-gradient(125deg,#ff9b4510,transparent 33% 68%,var(--lens-tint));
+    --lens-button:radial-gradient(ellipse 75% 100% at 15% 0%,var(--lens-polish),transparent 80%),
+      linear-gradient(168deg,var(--lens-end),transparent 54%,var(--lens-end));
+    --lens-edge:inset 0 1px 1px var(--lens-rim),inset 1px 0 1px var(--lens-reflex),
+      inset -1px -1px 2px var(--lens-reflex),0 2px 6px var(--lens-depth);
+  }
+  html[data-theme] body :is(.panel,.stage,.newobj,.doc,.fold,.drop,.slotbox,.kpis>div,
+    .ccard,.dx-linked,.dx-layer article,.dx-cards article,.cmt,.bcol,.task-chat .msg,.dx-mail,.dx-new,
+    .login-screen .login,.leaflet-popup-content-wrapper,.leaflet-control-layers-expanded) {
+    background-image:var(--lens-panel);
+    box-shadow:var(--lens-edge),0 6px 18px var(--lens-depth);
+  }
+  html[data-theme] body :is(.top,.modal-box,.modal-box.panel,.login-screen .login,.panel.card-side,
+    .bell-list,.multi-filter-options,.rstage-pick,.bmap-found,.saveinput .si-btns,.xl-btns,dialog) {
+    background-image:var(--lens-panel);
+    box-shadow:var(--lens-edge),0 10px 32px var(--lens-depth);
+  }
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    html[data-theme] body :is(.top,.modal-box,.modal-box.panel,.login-screen .login,.panel.card-side,
+      .bell-list,.multi-filter-options,.rstage-pick,.bmap-found,.saveinput .si-btns,.xl-btns,dialog) {
+      background-color:color-mix(in srgb,var(--surface) 88%,transparent);
+      -webkit-backdrop-filter:blur(23px) saturate(145%);
+      backdrop-filter:blur(23px) saturate(145%);
+    }
+    html[data-theme] body :is(.stage,.ccard,.dx-new,.dx-mail,.dx-linked):not(:has(.modal,dialog)){
+      background-color:color-mix(in srgb,var(--surface) 80%,transparent);
+      -webkit-backdrop-filter:blur(14px) saturate(125%);
+      backdrop-filter:blur(14px) saturate(125%);
+    }
+  }
+  html[data-theme] body :is(button,.btnlike,.tabbtn,.btn,.fchip,.chips .chip,.top nav a.on,
+    .dx-linked .dx-areas a,.leaflet-bar a):not(.link,.linkbtn,.ghost,.iconbtn,.stage-head,
+    .sb-seg,.fill,.leaflet-popup-close-button,.leaflet-control-layers-toggle,.reset,:disabled,:focus-visible,
+    #demo-badge *,[role=link]) {
+    background-image:var(--lens-button);
+    box-shadow:var(--lens-edge);
+  }
+  html[data-theme] body :is(button.primary,.tabs .on,.stage-selector button.on,.top nav a.on,.btn.primary) {
+    --lens-rim:#ffffff66; --lens-reflex:#ffffff25;
+  }
+  @media (hover:hover) {
+    html[data-theme] body :is(button,.btnlike,.tabbtn,.top nav a,.dx-linked a):hover:not(.linkbtn,.link,
+      .stage-head,.sb-seg,:disabled,:focus-visible,#demo-badge *) {
+      background-image:var(--lens-button);
+      box-shadow:var(--lens-edge),0 4px 10px var(--lens-depth);
+      --lens-polish:#ffffff40;
+    }
+  }
+  html[data-theme] body :is(button,.btnlike,.tabbtn):active:not(.linkbtn,.link,.stage-head,.sb-seg,:disabled,:focus-visible) {
+    box-shadow:inset 0 2px 5px var(--lens-shade),inset 0 -1px var(--lens-reflex);
+  }
+  html[data-theme] body :is(input:not([type]),input:is([type=text],[type=search],[type=email],[type=password],
+    [type=date],[type=tel],[type=number]),select,textarea):not(:focus,:disabled,[aria-invalid=true]){
+    box-shadow:inset 0 2px 4px var(--lens-depth),inset 0 -1px var(--lens-reflex),0 1px var(--lens-reflex);
+  }
+}
