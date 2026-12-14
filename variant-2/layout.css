@@ -1,0 +1,148 @@
+/* Только демо 2. Высоты управляются общей переменной из glass.css. */
+body:has(.top) #demo-badge {
+  position:static; display:block; width:fit-content; margin:12px auto;
+  max-width:calc(100% - 24px); text-align:center;
+}
+@media(min-width:1000px){
+  body:has(#demo-badge) .top {padding-bottom:12px}
+  body:has(.top) #demo-badge {margin-left:calc(var(--side-w) + 32px);max-width:calc(100% - var(--side-w) - 48px)}
+}
+.top nav a {min-height:var(--action-h)}
+.top nav a span,.top .who .nm,.staffitem>span:last-child {min-width:0;overflow-wrap:anywhere}
+.top .who,.top .me {min-width:0}
+.top .me button {flex:none}
+.top .logos img {object-fit:contain}
+.top nav a .ico,button .ico {flex:none}
+.top nav a.on {box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 1px #0001,var(--shadow-sm)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .top,.panel.card-side,.panel.modal-box {
+    background:
+      radial-gradient(ellipse at 2% 0%,rgb(255 255 255 / var(--sheen)),transparent 44%),
+      linear-gradient(125deg,var(--orange-soft),transparent 25% 68%,var(--blue-soft)),
+      color-mix(in srgb,var(--surface) var(--veil),transparent);
+    -webkit-backdrop-filter:blur(22px) saturate(155%);
+    backdrop-filter:blur(22px) saturate(155%);
+    box-shadow:inset 1px 1px 1px rgb(255 255 255 / var(--glint)),
+      inset -1px -1px 2px rgb(255 255 255 / var(--sheen)),0 8px 26px #00000014;
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  .top,.panel.card-side,.panel.modal-box {background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+.stage-selector {gap:12px;margin:12px 0 18px}
+.stage-selector .deptswitch {display:flex;flex:1 1 235px;min-width:0;flex-wrap:wrap;gap:8px}
+.stage-selector button {max-width:100%;overflow-wrap:anywhere}
+.stagebar {flex-wrap:wrap;gap:4px;overflow:visible}
+.stagebar .sb-seg {flex:1 1 142px;min-width:0;height:auto;min-height:var(--action-h);padding-block:6px;line-height:1.35}
+.stagebar .sb-seg span {white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.stage-head .stage-name,.stage-head .stage-meta,.fields>*,.fc-sec-head>* {min-width:0;overflow-wrap:anywhere}
+.stage-head .stage-name {flex:1 1 170px;text-align:left}
+.fc-sec-head,.pagehead,.newobj .row,.newobj label>span,.addfirm,.fc-title form,.pwrow,.mergerow {flex-wrap:wrap}
+.fc-sec-head {gap:8px}
+.fc-grid {grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.fc-title form input,.addfirm input {min-width:0;flex:1 1 210px}
+.addfirm,.pwrow,.fc-title form,.newobj>*,.adduser>*,.filters>*,.modal-box,.modal-box label,.modal-box form,.modal-box form>*,.task-form>*,.newobj label>span,.fc-contact>* {min-width:0;max-width:100%}
+main .filters :is(select,input[type=search]),.newobj :is(input,textarea,select),.modal-box :is(input,select,textarea),.panel input,.pwrow input {min-width:0;max-width:100%;box-sizing:border-box}
+main .filters .multi-filter[open] {flex:1 0 100%}
+main .multi-filter-options {position:static;max-width:100%;min-width:0;margin-top:8px;overflow-wrap:anywhere}
+.panel.ctl:has(>table),.panel:has(>table.rep) {overflow-x:auto}
+.modal {grid-template-columns:minmax(0,1fr);padding:clamp(12px,4vw,36px) clamp(12px,3vw,24px);overscroll-behavior:contain}
+.modal-box {overflow-wrap:anywhere}
+.task-form,.cmt-box {grid-template-columns:minmax(0,1fr)}
+.modal-box .rowbtns,.modal-box .task-files {display:flex;flex-wrap:wrap;gap:8px;white-space:normal}
+.modal-box .rowbtns>* {margin:0}
+main :is(button.primary,.btn,.tabs button,.tabs .tabbtn,.filters>button,.pagehead>button,
+ .newobj .row button,.adduser button,.addfirm button,.modal-box .btnlike,.modal-box .rowbtns button,
+ .modal-box form button:not(.chipx),.rowbtns>button,.deptswitch button,.stages-head>button,.map-side form button,
+ .chatform button,.chatnew,.task-form button:not(.chipx),.tablet-add button),
+main .filters :is(input[type=search],select,summary),.modal-box :is(select,input:not([type=checkbox],[type=radio],[type=file])),
+.newobj :is(input:not([type=checkbox],[type=radio],[type=file]),select),
+.adduser :is(input,select),.addfirm input,.login-screen .login :is(input,button.primary) {
+  min-height:var(--action-h);box-sizing:border-box;
+}
+main :is(.tabs button,.tabs .tabbtn,.filters button,.modal-box button,.btn,.btnlike,.stage-head,.addfirm button,.primary) {
+  white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:20px;
+}
+main .tabs {gap:8px}
+main .filters .multi-filter summary {display:list-item;line-height:20px;padding-block:calc((var(--action-h) - 22px)/2)}
+.chatform textarea,.chat-in textarea,.chatpage>*,.chathead>*,.card-head>*,.map-side,.pwrow input {min-width:0}
+main :is(h1,h2,h3,.chip,.tag,.chatrow-top,.card-head,.stage-meta) {overflow-wrap:anywhere}
+@media(max-width:999px){
+  .top .who {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .top .me button {min-width:36px;min-height:var(--action-h)}
+  .top nav a {flex-shrink:0}
+  .tabs .tabbtn,.btn {text-align:center;justify-content:center}
+}
+@media(max-width:720px){
+  main {padding:14px 12px 24px}
+  .panel:not(.staffitem),.newobj {padding:14px}
+  .filters .fab {position:static;margin-left:auto;max-width:100%;box-shadow:var(--shadow-md)}
+  .filters>select,.filters input[type=search] {flex:1 1 100%;width:100%}
+  .filters .multi-filter:not([open]) {flex:1 1 120px}
+  .filters .multi-filter summary {text-align:center}
+  .filters .addfirm {width:100%}
+  .addfirm input,.pwrow input {flex-basis:100%}
+  .adduser,.adduser>* {width:100%}
+  .newobj .row,.chatform,.task-form .rowbtns,.rowbtns,.tablet-add,.map-side form.row {flex-wrap:wrap}
+  .filters button,.tabs button,.tabs .tabbtn {flex:1 1 auto}
+  .tablet-add input,.chatform textarea {min-width:0;max-width:100%}
+  .stage-selector .deptswitch button {flex:auto}
+  .stagebar .sb-seg {flex-basis:130px}
+  .card-side .fields {grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:12px}
+  .fields:not(.card-side .fields) {grid-template-columns:minmax(0,1fr)}
+  .list td,.list .tag,.chips .chip {max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .cgrid {grid-template-columns:minmax(0,1fr)}
+  .login-screen {grid-template-columns:minmax(0,1fr);padding-bottom:80px}
+}
+@media(max-width:360px) {
+  .stagebar .sb-seg {flex-basis:100%}
+  .fc-contact,.firm-form {grid-template-columns:minmax(0,1fr)}
+  .chatform textarea {flex-basis:100%}
+}
+/* Диалоги, в том числе порталы, которые монтируются рядом с #root. */
+.modal-box :is(.people,.people-row,.task-row,.grow,label,.rowbtns,.chat-in) {min-width:0;max-width:100%}
+.modal-box :is(.people,.task-form label) {grid-template-columns:minmax(0,1fr)}
+.modal-box :is(button:not(.chipx,.linkbtn),.btnlike,input:not([type=file],[type=checkbox],[type=radio]),select) {
+  min-height:var(--action-h); max-width:100%; white-space:normal; overflow-wrap:anywhere;
+}
+.modal-box select {white-space:nowrap}
+.modal-box .rowbtns > .btnlike {align-items:center}
+@media(min-width:1000px){
+  html:not(.side-min) .top .me {flex-wrap:wrap;gap:6px}
+  html:not(.side-min) .top .who {flex:1 0 100%;max-width:100%;white-space:normal}
+}
+@media(max-width:999px){
+  .top .who {flex:1 1 175px}
+  .top nav a {min-height:var(--action-h)}
+}
+@media(max-width:720px) {
+  .top .who {flex-basis:100%}
+  .top .who .nm {line-height:1.35}
+  .foot {flex-wrap:wrap;gap:8px;padding-inline:12px}
+  .filters .multi-filter[open] {max-width:100%}
+}
+
+/* Вкладки договора, уведомления и формы подрядчиков. */
+.fadd select,.paycols>*,.payform>*,.payform .row.resp>*,.form-grid>*,.form-grid select {min-width:0;max-width:100%}
+.fadd :is(button,select),.form-grid :is(select,input:not([type=checkbox],[type=radio],[type=file])),.fbtns button,.top .bell>button {min-height:var(--action-h)}
+.fbtns button {width:var(--action-h)}
+.payfirm {overflow-wrap:anywhere}
+.payform .row.resp {flex-wrap:wrap}
+.payform .row.resp > :is(input,select) {flex-basis:134px}
+html[data-theme=dark] .stage-selector button.on {color:var(--on-primary)}
+@media(max-width:999px) {
+  .top .bell {position:static}
+  .top .bell-list {top:calc(100% + 6px);right:0;width:min(380px,100%);max-height:min(56dvh,calc(100dvh - var(--top-h) - 24px));overflow-wrap:anywhere}
+}
+@media(max-width:720px) {
+  .fadd select {flex-basis:100%}
+  .fadd button {flex:1}
+  .payform .row.resp > :is(input,select) {flex-basis:100%}
+}
+
+.pf-form > *, .pf-form label > *, .pf-head > * {min-width:0;max-width:100%}
+.pf-head {gap:8px;flex-wrap:wrap}
+.pf-form :is(input,select) {min-height:var(--action-h);width:100%}
+@media (max-width:720px) {
+  .pf-form {grid-template-columns:minmax(0,1fr)}
+}
