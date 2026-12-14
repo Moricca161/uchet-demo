@@ -108,6 +108,19 @@ await micropip.install(['emfs:' + w for w in glob.glob('/home/pyodide/wheels/*.w
 import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
     if (variant) py.runPython('bridge.load_balance_holders()')
     handle = py.globals.get('bridge').handle
+    // Только предустановленные бланки. Данные не выполняются как код.
+    const renderLetter = py.runPython(`
+import json as _docjson
+from app.igdi_letters import _fill as _docfill
+def _render_doc(kind, payload, logo):
+    if kind not in ('gazprom','mrsk','application','rostelecom'):
+        raise ValueError('Неизвестный бланк')
+    return _docfill(kind, _docjson.loads(payload), with_logo=logo)
+_render_doc`)
+    window.demoLetter = (kind, values, logo) => {
+      const file = renderLetter(kind, JSON.stringify(values), logo)
+      try { return file.toJs() } finally { file.destroy() }
+    }
     step(100, 'Готово')
     clearTimeout(slowLoad)
     loader.remove()
@@ -214,6 +227,10 @@ import sys; sys.path.insert(0, '/home/pyodide'); import bridge`)
 
   // ---------- плашка ----------
   function addBadge() {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', addBadge, {once:true})
+      return
+    }
     const b = document.createElement('div')
     b.id = 'demo-badge'
     b.innerHTML = (variant ? 'Демо 2' : 'Демо') + ' · вход <button type="button" class="fill" title="Подставить в форму входа"><b>demo_admin</b> / ' +
