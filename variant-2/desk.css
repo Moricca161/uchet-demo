@@ -32,7 +32,6 @@
 }
 .jo-name{position:absolute;display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#142236ed;color:white;border:1px solid #ffffff99;border-radius:6px;box-shadow:0 1px 5px #0005;font:600 11px/18px system-ui;padding:1px 6px;max-width:170px;text-overflow:ellipsis;overflow:hidden}
 .jo-anchor{pointer-events:none}
-.jo-tip{max-width:min(260px,65vw);white-space:normal;overflow-wrap:anywhere}
 .dx-layer input[type=search]{margin-bottom:8px}
 .dx-layer .chk,.dx-mail .chk{display:flex;align-items:center;gap:8px;white-space:normal}
 .dx-new{order:10;flex:1 0 100%;width:100%;margin:0}
