@@ -2,6 +2,24 @@
 // Все запросы к /api/… перехватываются здесь и уходят в Python без сети. База и загруженные файлы —
 // в памяти вкладки до перезагрузки.
 (() => {
+  // Данные существуют только до выгрузки этой страницы, даже при общем домене демо.
+  function temporaryStore() {
+    const values = new Map()
+    return {
+      getItem: key => values.get(String(key)) ?? null,
+      setItem: (key, value) => values.set(String(key), String(value)),
+      removeItem: key => values.delete(String(key))
+    }
+  }
+  window.demoLocal = temporaryStore()
+  window.demoSession = temporaryStore()
+  window.resetDemo = () => {
+    history.replaceState(null, '', location.pathname)
+    location.reload()
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) window.resetDemo()
+  })
   const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.7/full/'
   const VERSION = '20261209-design2-temporary'
   const variant = '2' === '2'
@@ -242,7 +260,7 @@ _render_doc`)
     const b = document.createElement('div')
     b.id = 'demo-badge'
     b.innerHTML = (variant ? 'Демо 2' : 'Демо') + ' · вход <button type="button" class="fill" title="Подставить в форму входа"><b>demo_admin</b> / ' +
-      '<b>demo2026</b></button> · изменения до перезагрузки<button type="button" class="reset">Сбросить</button>'
+      '<b>demo2026</b></button> · тестовые данные сбрасываются при выходе или обновлении страницы<button type="button" class="reset">Сбросить</button>'
     b.title = 'Другие роли (пароль тот же): demo_ruk, demo_geo, demo_buh, demo_podr, demo_admotd, demo_proekt, ' +
       'demo_zem_ruk, demo_zem, demo_view'
     b.querySelector('.fill').onclick = () => { // заполнить поля формы входа (React: через родной setter + событие input)
@@ -255,7 +273,7 @@ _render_doc`)
     }
     b.querySelector('.reset').onclick = () => {
       if (!confirm('Сбросить тестовые изменения в этой вкладке?')) return
-      location.reload()
+      window.resetDemo()
     }
     document.body.appendChild(b)
   }
