@@ -113,3 +113,63 @@ html body .pw-wrap button.pw-eye:is(:enabled,:disabled){
 html body .pw-wrap button.pw-eye::before,html body .pw-wrap button.pw-eye::after{content:none!important}
 html body .pw-wrap button.pw-eye:is(:hover,:focus-visible,:active){color:var(--text)!important}
 html body .pw-wrap button.pw-eye:focus-visible{outline:2px solid currentColor!important;outline-offset:-2px}
+
+/* Чат и навигация */
+html[data-theme="dark"]{--muted:#a0a6b0}
+html[data-theme] body .top nav a.on:not(.navgroup)::after{
+ content:"";position:absolute;inset:20% auto 20% 1px;width:3px;border-radius:4px;
+ background:#f78b35;pointer-events:none;opacity:1
+}
+.chatpage .chat-welcome{justify-content:center;align-items:center}
+.chat-prompt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+ margin:auto;padding:20px 8px;max-width:38ch;line-height:1.5;color:var(--muted)}
+.chat-prompt .ico{width:34px;height:34px;padding:13px;border-radius:50%;box-sizing:content-box;
+ color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);margin-bottom:6px}
+.chat-prompt strong{font-size:18px;color:var(--text);line-height:1.3}
+.chat-prompt button{margin-top:10px;min-height:40px}
+.chat-above{display:none}
+.chatlist .chatgroupform{gap:12px;padding:14px;margin-bottom:16px;flex-shrink:0}
+.chatgroupform .chatgroup-row{gap:10px;padding-top:4px}
+.chatlist .chatnew,.chatlist>input[type=search]{margin-bottom:10px;flex-shrink:0}
+.chatlist .chatrow{flex-shrink:0}
+.chatlist :is(input,.peoplepick){min-width:0;width:100%;box-sizing:border-box}
+.chatthread .chatmsgs{min-height:0}
+.chatthread .chatform{align-items:center;gap:8px;padding-top:12px}
+.chatthread .chatform textarea{box-sizing:border-box;min-height:42px}
+html[data-theme] body .chatpage .chatform button.primary{
+ background:#ff953f!important;color:#251306!important;border:1px solid transparent!important;min-height:42px;
+ box-shadow:none!important;opacity:1!important;transition:background .15s ease}
+html[data-theme] body .chatpage .chatform button.primary:enabled:hover{background:#ffab65!important}
+html[data-theme] body .chatpage .chatform button.primary:disabled{
+ background:var(--surface-2)!important;color:var(--muted)!important;border-color:var(--line)!important;cursor:not-allowed}
+@media(max-width:800px){
+ .chat-left{display:none}.chat-above{display:inline}
+ .chatpage .chat-welcome{height:auto;min-height:220px}
+ .chatpage .chatlist:has(.chatgroupform){max-height:60dvh}
+ .chatthread .chatform{flex-wrap:nowrap}
+ .chatthread .chatform textarea{flex:1 1 0}
+ .chatthread .chatform button{flex:none;padding-inline:9px}
+}
+@media(max-width:370px){
+ .chatthread .chatform{flex-wrap:wrap}
+ .chatthread .chatform textarea{order:-1;flex:1 0 100%}
+ .chatthread .chatform button.primary{margin-left:auto}
+}
+/* Карточка объекта */
+.card-head .chips{gap:10px 12px;align-items:center;max-width:100%}
+.card-head .chips > :is(.tag,.chip){max-width:100%;white-space:normal;height:auto;min-height:32px;overflow-wrap:anywhere}
+.card-side dl.fields{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:14px 16px}
+.card-side dl.fields :is(dt,dd){white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.card-side dl.fields dt{font-size:11.5px;letter-spacing:.04em}
+.stagebar button.sb-seg{font-size:13px;font-weight:600;line-height:28px;height:28px}
+.stagebar button.sb-seg.done{background:#207343;color:#fff}
+.stagebar button.sb-seg.work{color:#221304}
+.stagebar button.sb-seg.skip{color:var(--muted)}
+html[data-theme] .stagebar button.sb-seg.done:hover{filter:brightness(.93)}
+
+.chatpage :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.card .stage-head:has(>.chev){position:relative;padding-right:36px}
+.card .stage-head>.chev{position:absolute;right:14px;top:50%;translate:0 -50%}
+@media(max-width:800px){
+ .chatpage .chatthread:not(.chat-welcome){scroll-margin-top:calc(var(--top-h) + 10px);height:min(70dvh,calc(100dvh - var(--top-h) - 24px));min-height:290px}
+}
