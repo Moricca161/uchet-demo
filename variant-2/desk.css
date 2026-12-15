@@ -117,7 +117,7 @@ html body .pw-wrap button.pw-eye:focus-visible{outline:2px solid currentColor!im
 /* Чат и навигация */
 html[data-theme="dark"]{--muted:#a0a6b0}
 html[data-theme] body .top nav a.on:not(.navgroup)::after{
- content:"";position:absolute;inset:20% auto 20% 1px;width:3px;border-radius:4px;
+ content:"";position:absolute;display:block;inset:18% auto 18% 0;width:3px;height:auto;border-radius:3px;box-shadow:none;
  background:#f78b35;pointer-events:none;opacity:1
 }
 .chatpage .chat-welcome{justify-content:center;align-items:center}
@@ -173,3 +173,31 @@ html[data-theme] .stagebar button.sb-seg.done:hover{filter:brightness(.93)}
 @media(max-width:800px){
  .chatpage .chatthread:not(.chat-welcome){scroll-margin-top:calc(var(--top-h) + 10px);height:min(70dvh,calc(100dvh - var(--top-h) - 24px));min-height:290px}
 }
+
+/* Оболочка приложения. Футер и демо-плашка остаются в потоке. */
+#root:has(>.top){display:flex;flex-direction:column}
+#root>.top,#root>.foot{flex:none}
+#root:has(>.top)>main{flex:1 0 auto;min-width:0;padding-bottom:20px}
+#root>.foot{padding:14px 12px 6px;flex-wrap:wrap;gap:8px 14px;text-align:center}
+@media(max-width:365px){
+ #root>.foot{flex-direction:column;gap:4px}
+ #root>.foot i{display:none}
+}
+html[data-theme] body #demo-badge{
+ background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+ opacity:1;box-shadow:none;padding:5px 10px;border-radius:8px;font-family:inherit;
+ font-size:12px;line-height:1.5;overflow-wrap:anywhere;max-width:calc(100% - 24px)
+}
+html[data-theme] body #demo-badge button{color:var(--text);text-underline-offset:2px}
+html[data-theme] body #demo-badge button:hover{color:var(--accent)}
+body:has(.top) #demo-badge{align-self:center;flex:none;margin:8px 12px 14px;text-align:center}
+@media(min-width:1000px){
+ html[data-theme] body:has(.top) #demo-badge{margin-left:calc(var(--side-w) + 22px);max-width:calc(100% - var(--side-w) - 48px)}
+}
+html[data-theme] body .top :is(nav,.me,.sidetoggle) svg.ico{
+ width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;
+ stroke-linecap:round;stroke-linejoin:round;flex:none
+}
+html[data-theme] body .top nav .navgroup .ico:last-child{width:15px;height:15px}
+.top nav .task-total{flex:none;background:var(--surface-2);color:var(--text);border:1px solid var(--line-2);font-variant-numeric:tabular-nums}
+.top nav .task-total.late{background:#b33142;color:white;border-color:transparent}
