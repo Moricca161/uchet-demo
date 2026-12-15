@@ -64,3 +64,13 @@
 .dx-twrap .dx-approvals :is(input:not([type=checkbox]),button,.tag){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;height:auto}
 .dx-twrap .dx-approvals .tag{margin-top:8px}
 @container(max-width:760px){.dx-twrap .dx-approvals thead{display:none}.dx-twrap .dx-approvals,.dx-twrap .dx-approvals tbody{display:block}.dx-twrap .dx-approvals tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));border:1px solid var(--line);border-radius:12px;margin:10px 0}.dx-twrap .dx-approvals td{display:block;min-width:0;border:0}.dx-twrap .dx-approvals td:before{display:none}}
+.ux-jump{margin-inline:10px}
+.ux-files{min-width:0;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 66%,transparent);scroll-margin-top:calc(var(--top-h) + 10px)}
+.ux-files :is(.ux-file-head,.ux-file){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ux-file{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-files .sub,.ux-files small{display:block;color:var(--muted);margin-top:6px;white-space:normal;overflow-wrap:anywhere}
+.ux-file span{flex:1 1 150px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.ux-files button{max-width:100%;height:auto;min-height:var(--action-h);white-space:normal;overflow-wrap:anywhere}
+td .ux-files{padding:6px;margin:6px 0}
+td .ux-files .sub{font-size:11px}
+@media(max-width:600px){.ux-files{padding:10px}.ux-files .ux-file-head button{width:100%}}
