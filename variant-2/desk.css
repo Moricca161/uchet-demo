@@ -103,3 +103,13 @@ main tr[tabindex]{scroll-margin-top:calc(var(--top-h) + 70px)}
 .survey-edit .chk{margin-bottom:12px}
 .survey-fields label{display:grid;gap:5px;color:var(--muted);font-size:12px}
 .survey-fields input{box-sizing:border-box;min-height:36px;font-size:14px}
+
+/* Глазок остаётся частью поля пароля. */
+html body .pw-wrap button.pw-eye:is(:enabled,:disabled){
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;
+ transform:translateY(-50%)!important;color:var(--muted)!important;
+}
+html body .pw-wrap button.pw-eye::before,html body .pw-wrap button.pw-eye::after{content:none!important}
+html body .pw-wrap button.pw-eye:is(:hover,:focus-visible,:active){color:var(--text)!important}
+html body .pw-wrap button.pw-eye:focus-visible{outline:2px solid currentColor!important;outline-offset:-2px}
