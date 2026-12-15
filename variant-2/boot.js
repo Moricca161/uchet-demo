@@ -30,7 +30,25 @@
   const css = document.createElement('style')
   css.textContent = `
     #demo-loader{z-index:99999;grid-template-columns:minmax(0,1fr);color:var(--text)}
-    #demo-loader .box{min-width:0;overflow-wrap:anywhere}
+    #demo-loader .box{width:min(100%,520px);margin:auto;text-align:center;min-width:0;overflow-wrap:anywhere;font-size:15px}
+    #demo-loader .load-info{max-width:300px;margin:auto}
+    #demo-loader .bar{margin:12px 0 9px}
+    #demo-loader .brands{position:relative;perspective:600px;overflow:hidden;overflow:clip;
+      width:min(100%,300px);height:clamp(104px,28vw,142px);margin:0 auto 32px}
+    #demo-loader .brand{position:absolute;inset:0;display:block;box-sizing:border-box;
+      width:100%;height:100%;padding:6px;object-fit:contain;backface-visibility:hidden}
+    #demo-loader .brand-first{animation:uchet-flip-first 3s ease-in-out infinite}
+    #demo-loader .brand-second{opacity:0;animation:uchet-flip-second 3s ease-in-out infinite}
+    @keyframes uchet-flip-first{
+      0%,26%,100%{transform:rotateY(0deg);opacity:1}
+      37%{transform:rotateY(90deg);opacity:0}
+      94%{transform:rotateY(-90deg);opacity:0}
+    }
+    @keyframes uchet-flip-second{
+      0%,37%{transform:rotateY(-90deg);opacity:0}
+      48%,83%{transform:rotateY(0deg);opacity:1}
+      94%,100%{transform:rotateY(90deg);opacity:0}
+    }
     #demo-loader .retry[hidden]{display:none}
     #demo-loader .bar{container-type:inline-size;height:6px;box-sizing:border-box;background:var(--line);border-radius:3px;overflow:hidden}
     #demo-loader .bar i{display:block;height:100%;width:0;
@@ -43,17 +61,18 @@
     #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
     @media (prefers-reduced-motion: reduce){
       #demo-loader .bar i{transition:none}
+      #demo-loader .brand{animation:none}
     }`
   document.head.appendChild(css)
   const loader = document.createElement('div')
   loader.id = 'demo-loader'
   loader.className = 'login-screen'
-  loader.innerHTML = '<div class="box login"><div class="login-logos">' +
-    '<img class="l-sga-img" src="./logo/sga.svg?v=2" fetchpriority="high" alt="СтройГазАльянс"><i></i>' +
-    '<img src="./logo/stroitech.svg?v=2" fetchpriority="high" alt="Стройтех"></div>' +
-    '<h1>Учёт объектов</h1>' +
+  loader.innerHTML = '<div class="box"><div class="brands" aria-hidden="true">' +
+    '<img class="brand brand-first" src="./logo/sga.svg?v=2" fetchpriority="high" alt="">' +
+    '<img class="brand brand-second" src="./logo/stroitech.svg?v=2" fetchpriority="high" alt=""></div>' +
+    '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
-    '<button class="retry" type="button" hidden>Обновить страницу</button></div>'
+    '<button class="retry" type="button" hidden>Обновить страницу</button></div></div>'
   const bar = loader.querySelector('.bar')
   const retry = loader.querySelector('.retry')
   retry.onclick = () => location.reload()
