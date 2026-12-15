@@ -74,3 +74,10 @@
 td .ux-files{padding:6px;margin:6px 0}
 td .ux-files .sub{font-size:11px}
 @media(max-width:600px){.ux-files{padding:10px}.ux-files .ux-file-head button{width:100%}}
+.ux-recover{max-width:620px;margin:32px auto;overflow-wrap:anywhere}
+.ux-recover details{margin-top:16px;color:var(--muted)}
+.ux-origin{margin-right:16px}
+.ux-empty{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:18px 10px;white-space:normal;text-align:center}
+.ux-empty button{min-height:var(--action-h);height:auto;white-space:normal}
+main tr[tabindex]:focus{outline:2px solid var(--accent);outline-offset:-3px}
+main tr[tabindex]{scroll-margin-top:calc(var(--top-h) + 70px)}
