@@ -241,3 +241,7 @@ html[data-theme] body .top nav .navgroup .ico:last-child{width:15px;height:15px}
 .panel.task .task-manage :is(label,.people){display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 .panel.task .task-manage :is(.saveinput,.people-row,.people-row .chip){min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere}
 .panel.task .task-manage :is(select,input,textarea){width:100%}
+
+.field-dispatch .stage:not(.open)>.stage-head>.chev{transform:none;color:var(--muted)}
+.field-dispatch .stage-meta{flex-wrap:wrap}
+.field-dispatch>.stage-body>.stage-substeps{min-width:0}
