@@ -96,3 +96,10 @@ main tr[tabindex]{scroll-margin-top:calc(var(--top-h) + 70px)}
 .survey-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
 .survey-fields label,.survey-fields input{min-width:0;width:100%;max-width:100%}
 @media(max-width:720px){.survey-table tr>*:first-child{width:158px}.survey .filters input{width:100%}.survey-edit{padding:12px}.survey-table .linkbtn{white-space:normal}}
+
+.stage-selector .deptswitch{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.survey-stages .stage{scroll-margin-top:calc(var(--top-h,0px) + 12px)}
+.survey-stages .stage-meta span{white-space:normal;overflow-wrap:anywhere;max-width:26ch}
+.survey-edit .chk{margin-bottom:12px}
+.survey-fields label{display:grid;gap:5px;color:var(--muted);font-size:12px}
+.survey-fields input{box-sizing:border-box;min-height:36px;font-size:14px}
