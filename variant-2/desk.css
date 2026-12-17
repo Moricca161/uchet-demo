@@ -311,3 +311,11 @@ dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color
 .tickets{max-width:870px;margin:auto}
 .stage-check{margin:14px 0}
 @media(max-width:900px){.fixed-list{height:calc(100dvh - 144px)}.fixed-list .filters{max-height:26dvh;overflow:auto}.fixed-list .filters:has(details[open]){overflow:visible}.filing{padding:10px}}
+#root .tickets .filing form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#root .tickets .filing form>:is(label,.cmt-new,input[type=file]){margin:0;width:100%;min-width:0;box-sizing:border-box}
+#root .tickets .filing form>label{display:grid;gap:6px}
+#root .tickets .filing form :is(select,textarea){margin:0;box-sizing:border-box;width:100%}
+#root .tickets .filing input[type=file]::file-selector-button{margin-right:10px}
+#root .sheet-map{margin-block:12px;min-width:0}
+#root .sheet-map .leaflet-container{border-radius:12px;isolation:isolate}
+#root .sheet-map .sheet-number{color:#172e45;background:#ffffffed}
