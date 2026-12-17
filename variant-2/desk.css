@@ -264,3 +264,12 @@ dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color
 .ya-switch{display:flex;flex-wrap:wrap;gap:6px}
 .ya-switch button{flex:auto}
 @media(max-width:850px){.mappage .ya-holder{height:56dvh;min-height:310px}.mappage .map-side:has(.dx-layer){max-height:45dvh;margin-bottom:0}}
+.ya-config,.ya-key{display:grid;gap:7px;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.ya-config{padding:10px;border:1px solid var(--line);border-radius:12px}
+.ya-config .linkbtn{justify-self:start}
+.ya-key input{width:100%;min-width:0}
+.ya-logo{position:absolute;bottom:0;left:0;z-index:850;line-height:0}
+.ya-logo img{max-width:none!important}
+.leaflet-container:has(.ya-logo) .leaflet-bottom.leaflet-left{bottom:62px}
+.leaflet-container:has(.ya-logo) .leaflet-control-attribution{max-width:calc(100% - 135px);text-align:right}
+.ya-mode .ya-config{display:none}
