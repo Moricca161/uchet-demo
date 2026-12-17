@@ -245,3 +245,13 @@ html[data-theme] body .top nav .navgroup .ico:last-child{width:15px;height:15px}
 .field-dispatch .stage:not(.open)>.stage-head>.chev{transform:none;color:var(--muted)}
 .field-dispatch .stage-meta{flex-wrap:wrap}
 .field-dispatch>.stage-body>.stage-substeps{min-width:0}
+.mine-page .panel,.mine-notes.panel{padding:18px;margin-block:14px;overflow-wrap:anywhere}
+dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color:inherit;background:var(--panel,Canvas);overflow:auto}
+.mine-notes::backdrop{background:#10203877}
+.mine-notes textarea{width:100%;margin-bottom:10px}
+.mine-line{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;line-height:1.55}
+.mine-line>span,.mine-line b{white-space:pre-wrap}
+.mine-line>div:first-child{flex:1;min-width:0}
+.mine-line>div:nth-child(2){width:32%}
+.mine-page .pagehead{gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.mine-page .mine-line{flex-direction:column;align-items:stretch;gap:8px}.mine-line>div:nth-child(2){width:auto}}
