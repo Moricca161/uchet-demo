@@ -272,3 +272,42 @@ dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color
 .rule-log .rule-entry{border-top:1px solid var(--line);padding-block:12px}
 .dept-rules .fchip{white-space:normal;height:auto;min-height:36px}
 @media(max-width:700px){.rule-head,.rule-editor fieldset{grid-template-columns:minmax(0,1fr)}.dept-rules h1{font-size:23px}.rule-tools .chk{width:100%}}
+
+.fixed-list{display:flex;flex-direction:column;height:calc(100dvh - 58px);min-height:420px;min-width:0}
+.fixed-list>.fixed-body{overflow:auto;min-height:0;flex:1;scrollbar-gutter:stable;isolation:isolate}
+.fixed-body table.list thead th{position:sticky;top:0;z-index:3;background:var(--surface-2)}
+@media(min-width:721px){
+#root .fixed-body table.list{min-width:880px;width:100%;table-layout:fixed}
+#root .fixed-body .list th:first-child{width:26%}
+#root .fixed-body .list th:last-child{width:15%}
+#root .fixed-body .list :is(td,th){white-space:normal;overflow-wrap:anywhere}
+#root .fixed-body .list td:first-child .sub{max-width:100%;white-space:normal}
+}
+.fixed-list:has(.fab[aria-expanded=true]){height:auto}
+.fixed-list>form{overflow:auto;max-height:55vh}
+.edge-plus{background:white;border:2px solid #285589;color:#285589;border-radius:50%;font:700 17px/16px Arial;text-align:center}
+.sheet-number{padding:1px 3px!important;font-size:10px!important;pointer-events:none}
+#root :is(.chat-in,.cmt-new,.chatform){position:relative;display:flex;align-items:center;min-width:0}
+#root :is(.chat-in,.cmt-new,.chatform) textarea{flex:1;min-width:0;min-height:46px;padding:12px 48px 10px 12px;border-radius:18px;resize:vertical}
+#root :is(.chat-in,.cmt-new,.chatform) button[aria-label="Отправить"]{position:absolute;right:9px;top:50%;transform:translateY(-50%);padding:0;width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;font-size:21px;line-height:30px}
+#root .igdi td,#root .igdi td :is(a,div,span),#root .dx a,#root .stage-body a,#root .xl td a,#root .filing button{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+#root .igdi td textarea{max-width:100%;min-width:0}
+#root .igdi td a[href*="stage-docs"]{display:inline-block;max-width:200px}
+#root .xlwrap{overflow:auto;max-width:100%;min-height:260px;scrollbar-width:auto}
+#root .xl{width:max-content;min-width:100%}
+#root .xl td{max-width:280px}
+.topscroll{overflow-x:auto;max-width:100%;scrollbar-width:auto;scrollbar-color:#65809c #dfeaf3;margin:4px 0}
+.topscroll div{height:1px}
+.topscroll::-webkit-scrollbar,.xlwrap::-webkit-scrollbar{height:14px;width:14px}
+.topscroll::-webkit-scrollbar-thumb,.xlwrap::-webkit-scrollbar-thumb{background:#65809c;border-radius:10px}
+.filing,.history{padding:16px;margin-block:12px;min-width:0;overflow-wrap:anywhere}
+.filing fieldset{margin:0;padding:0;border:none;min-width:0}
+.filing :is(input:not([type=checkbox]),select),.history select{max-width:100%;width:100%;min-width:0}
+.filing :is(label,.dx-grid),.filing .dx-row{margin-block:8px;min-width:0}
+.filing summary,.history summary,.filing details{cursor:pointer;padding:9px 0}
+.filing article,.history article,.filing details{border-top:1px solid #94a3b855;padding:10px 0}
+.history article,.tickets article p{white-space:pre-wrap}
+.filing .linkbtn{display:block}
+.tickets{max-width:870px;margin:auto}
+.stage-check{margin:14px 0}
+@media(max-width:900px){.fixed-list{height:calc(100dvh - 144px)}.fixed-list .filters{max-height:26dvh;overflow:auto}.fixed-list .filters:has(details[open]){overflow:visible}.filing{padding:10px}}
