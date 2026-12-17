@@ -255,21 +255,3 @@ dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color
 .mine-line>div:nth-child(2){width:32%}
 .mine-page .pagehead{gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.mine-page .mine-line{flex-direction:column;align-items:stretch;gap:8px}.mine-line>div:nth-child(2){width:auto}}
-.mappage .ya-holder{position:relative;min-width:0;min-height:400px}
-.ya-holder .map-box,.ya-frame{position:absolute;inset:0;height:100%;width:100%;border:0;border-radius:12px}
-.mappage .ya-holder .map-box{height:100%;min-height:0}
-.ya-mode .map-box,.ya-mode .map-side>.dx-layer,.ya-mode .ya-work{visibility:hidden}
-.ya-mode .map-side>.dx-layer,.ya-mode .ya-work,.mappage:has(.dx-plan) .ya-holder{display:none}
-.ya-work{display:contents}
-.ya-switch{display:flex;flex-wrap:wrap;gap:6px}
-.ya-switch button{flex:auto}
-@media(max-width:850px){.mappage .ya-holder{height:56dvh;min-height:310px}.mappage .map-side:has(.dx-layer){max-height:45dvh;margin-bottom:0}}
-.ya-config,.ya-key{display:grid;gap:7px;min-width:0;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
-.ya-config{padding:10px;border:1px solid var(--line);border-radius:12px}
-.ya-config .linkbtn{justify-self:start}
-.ya-key input{width:100%;min-width:0}
-.ya-logo{position:absolute;bottom:0;left:0;z-index:850;line-height:0}
-.ya-logo img{max-width:none!important}
-.leaflet-container:has(.ya-logo) .leaflet-bottom.leaflet-left{bottom:62px}
-.leaflet-container:has(.ya-logo) .leaflet-control-attribution{max-width:calc(100% - 135px);text-align:right}
-.ya-mode .ya-config{display:none}
