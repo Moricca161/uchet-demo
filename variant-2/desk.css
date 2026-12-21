@@ -319,3 +319,71 @@ dialog.mine-notes.panel{margin:auto;width:min(510px,94vw);max-height:85dvh;color
 #root .sheet-map{margin-block:12px;min-width:0}
 #root .sheet-map .leaflet-container{border-radius:12px;isolation:isolate}
 #root .sheet-map .sheet-number{color:#172e45;background:#ffffffed}
+
+.phone-dock,.phone-title,.phone-initial{display:none}
+#root .leaflet-container.map-scroll{touch-action:pan-y pinch-zoom!important}
+#root .map-move{background:#fff;color:#243450;border-radius:22px;border:1px solid #cdd5df;min-height:40px;padding:8px 14px;box-shadow:0 2px 8px #13294930}
+#root .map-move[aria-pressed=true]{background:#ff983d;color:#261906}
+html:not([data-theme=dark]) #root :is(.phone-dock,.top,.panel:not(:where(.panel .panel)),input[type=search],input[placeholder^="Найти"]){
+ background:linear-gradient(125deg,#ffffffad,#ffffff48 57%,#dfeaff69),#ffffff69!important;
+ border:1px solid #ffffffdf!important;box-shadow:inset 0 1px 2px white,inset 0 -1px 2px #7184ae29,0 6px 22px #27457817!important;
+ -webkit-backdrop-filter:blur(20px) saturate(145%);backdrop-filter:blur(20px) saturate(145%)
+}
+html body #root main :is(input[type=search],input[placeholder^="Найти"]):not(.leaflet-container input):not([hidden]){
+ border-radius:30px!important;padding-left:40px!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='21' viewBox='0 0 24 24' stroke='%23788296' stroke-width='2' fill='none'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L21 21'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:13px center!important
+}
+@media(max-width:900px){
+ #root .mappage .map-side:has(.dx-layer){max-height:none;overflow:visible}
+ #root .mappage:has(.dx-layer){display:flex;flex-direction:column;height:auto}
+ #root .mappage:has(.dx-layer) .map-box{order:-1;flex:none;border-radius:20px}
+ #root .mappage .map-side{border-radius:20px}
+}
+@media(max-width:760px){
+ html{--dock:calc(80px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--dock)}
+ body:has(.phone-dock){padding-bottom:var(--dock)!important;--top-h:0px!important}
+ body:has(.phone-open){overflow:hidden}
+ body:has([role=dialog],.modal-backdrop,.overlay) .phone-dock{visibility:hidden}
+ html:not([data-theme=dark]) #root main :is(input[type=search],input[placeholder^="Найти"]){background-color:#e6edf694!important;border-color:#fff!important}
+ html:not([data-theme=dark]) #root header.phone-open nav a{color:#38435b}
+ body:has(.phone-open) #demo-badge{visibility:hidden!important}
+ body:has(.phone-dock) #demo-badge{z-index:1!important}
+ #root .chatpage>*{width:100%!important;max-width:100%!important;align-self:stretch}
+ #root header.phone-open nav a.on::after{content:none!important}
+ #root header.phone-open nav a.on{box-shadow:inset 3px 0 #ff862a!important}
+ #root header.phone-open .who .nm .sub{display:block!important}
+ #root header.phone-open nav a.subnav{padding-left:30px!important}
+ #root header.phone-open nav a.subnav2{padding-left:44px!important}
+ #root .phone-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 9px calc(9px + env(safe-area-inset-bottom));border-radius:29px;padding:5px;z-index:1100;backdrop-filter:blur(24px);background:#212535ed;border:1px solid #ffffff38;box-shadow:0 4px 24px #0003}
+ #root .phone-dock>*{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0!important;min-width:0;height:52px;color:inherit;font:600 11px/1.1 inherit;font-size:11px;font-weight:600;line-height:1.1;background:transparent!important;box-shadow:none!important;border:none;border-radius:24px;text-decoration:none}
+ #root .phone-dock svg{width:21px;height:21px}
+ #root .phone-dock :is([aria-current],[aria-expanded=true]){color:#ae4500;background:#ff91262b!important}
+ html[data-theme=dark] #root .phone-dock :is([aria-current],[aria-expanded=true]){color:#ffac59}
+ .phone-dock b{position:absolute;top:2px;left:58%;border-radius:20px;padding:2px 4px;color:white;background:#bb372e;font-size:10px}
+ #root header.top:not(.phone-open),#root header.top :is(.brand,.sidetoggle){display:none!important}
+ #root header.top.phone-open{position:fixed!important;inset:0!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;width:100%!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:14px 14px var(--dock)!important;overflow:auto!important;z-index:1099;border-radius:0;background:linear-gradient(160deg,#29385b,#161923 45%)!important}
+ html:not([data-theme=dark]) #root header.top.phone-open{background:linear-gradient(160deg,#c4d7ff,#f3f6fc 48%,#ffe8d9)!important}
+ #root header.phone-open>*{flex:none!important;width:100%}
+ #root .phone-title{display:flex;align-items:center;justify-content:space-between;font-size:23px;font-weight:700;order:-3;min-height:44px}
+ #root .phone-title button{border-radius:50%;width:44px;font-size:22px}
+ #root .phone-title a{font-size:16px}
+ #root header.phone-open .me{order:-2;display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;border:none;margin:0;padding:0 0 10px}
+ #root header.phone-open .me .who{display:flex!important;flex:0 0 100%;flex-direction:column;align-items:center;gap:10px;margin:0;text-align:center}
+ #root header.phone-open .who .avatar{width:64px;height:64px;font-size:26px}
+ #root header.phone-open .who .nm{display:grid!important;max-width:100%;font-size:17px}
+ #root header.phone-open nav{display:flex!important;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:visible!important;height:auto;max-height:none;background:#ffffff13;padding:6px;border-radius:22px;gap:2px}
+ html:not([data-theme=dark]) #root header.phone-open nav{background:#ffffffbf}
+ #root header.phone-open nav a{width:100%;justify-content:flex-start!important;min-height:48px;gap:14px;padding:10px 14px!important;font-size:15px}
+ #root header.phone-open nav a span{display:block!important;white-space:normal;overflow-wrap:anywhere}
+ #root header.phone-open nav a svg{width:20px;height:20px;flex-shrink:0}
+ #root header.phone-open nav a:not(.navgroup)::after{content:'›';margin-left:auto;color:var(--muted);font-size:19px}
+ #root .chatpage{display:flex;flex-direction:column;gap:12px;height:auto;min-height:0}
+ #root .chatpage.in-chat .chatlist,#root .chatpage:not(.in-chat) .chatthread{display:none!important}
+ #root .chatpage .chatlist{height:auto;max-height:none;overflow:visible;border-radius:22px}
+ #root .chatpage .chatthread{height:calc(100dvh - var(--dock) - 84px);min-height:320px}
+ #root .chatpage .chatrow{position:relative;min-height:65px;padding:13px 8px 13px 60px;justify-content:center;border-bottom:1px solid #8494ac30}
+ .phone-initial{display:grid;place-items:center;position:absolute;left:5px;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;font-weight:700;font-size:18px;background:linear-gradient(145deg,#648fd5,#4656aa);color:white}
+ .chatrow:nth-of-type(3n+2) .phone-initial{background:linear-gradient(145deg,#ec9957,#be5023)}
+ .chatrow:nth-of-type(3n) .phone-initial{background:linear-gradient(145deg,#4db8b6,#197273)}
+ #root main :is(input[type=search],input[placeholder^="Найти"]){min-height:46px;font-size:16px}
+}
