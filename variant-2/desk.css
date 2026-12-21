@@ -341,13 +341,23 @@ html body #root main :is(input[type=search],input[placeholder^="Найти"]):no
 }
 @media(max-width:760px){
  html{--dock:calc(80px + env(safe-area-inset-bottom));scroll-padding-bottom:var(--dock)}
- body:has(.phone-dock){padding-bottom:var(--dock)!important;--top-h:0px!important}
+ html:has(.phone-dock){overflow:hidden;height:100%;background:#e2edff}
+ html[data-theme=dark]:has(.phone-dock){background:#14151b}
+ body:has(.phone-dock){height:calc(100dvh - var(--dock))!important;min-height:0!important;overflow-y:auto;overflow-x:hidden;padding-bottom:0!important;--top-h:0px!important;scroll-padding-bottom:12px}
  body:has(.phone-open){overflow:hidden}
+ #root:has(.phone-dock){min-height:0;flex:1 0 auto}
+ #root .copycode{margin-inline:0!important}
+ #root .fixed-list{height:auto;min-height:0}
+ #root .fixed-list .filters{max-height:none;overflow:visible}
+ #root .fixed-list>.fixed-body{flex:none;max-height:calc(100dvh - var(--dock) - 48px)}
+ #root .fab{bottom:calc(var(--dock) + 10px)!important}
+ #root .modal-box{max-height:calc(100dvh - 32px);max-width:calc(100vw - 24px);overflow-y:auto}
+ #root main :is(button,.btnlike,.fchip):not(.leaflet-control *,table *, .sb-seg){max-width:100%;overflow-wrap:anywhere;white-space:normal}
  body:has([role=dialog],.modal-backdrop,.overlay) .phone-dock{visibility:hidden}
  html:not([data-theme=dark]) #root main :is(input[type=search],input[placeholder^="Найти"]){background-color:#e6edf694!important;border-color:#fff!important}
  html:not([data-theme=dark]) #root header.phone-open nav a{color:#38435b}
  body:has(.phone-open) #demo-badge{visibility:hidden!important}
- body:has(.phone-dock) #demo-badge{z-index:1!important}
+ body:has(.phone-dock) #demo-badge{z-index:auto!important}
  #root .chatpage>*{width:100%!important;max-width:100%!important;align-self:stretch}
  #root header.phone-open nav a.on::after{content:none!important}
  #root header.phone-open nav a.on{box-shadow:inset 3px 0 #ff862a!important}
