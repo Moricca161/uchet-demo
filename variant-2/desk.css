@@ -423,3 +423,12 @@ html body #root main :is(input[type=search],input[placeholder^="Найти"]):no
  #root .task .task-head{gap:8px;flex-wrap:wrap}
  #root .task .task-text{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 }
+
+#root .saveinput .si-btns{display:flex!important;position:static!important;flex-wrap:wrap;width:100%;margin-top:5px;gap:6px;max-width:none!important}
+#root .saveinput.dirty{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+#root .saveinput .si-btns button{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;width:auto!important;flex:0 0 auto;min-width:max-content;padding-inline:10px!important}
+@media(min-width:1000px){html.side-min #root header.top .brand{display:none!important}}
+#root .existing-objects{display:grid;gap:7px;margin:12px 0;min-width:0}
+#root .existing-objects .chk{display:flex;align-items:center;gap:8px;white-space:normal}
+#root .existing-objects p,#root .upload-destination{margin:0 0 8px;overflow-wrap:anywhere;line-height:1.55;font-size:13px}
+#root .upload-destination{padding:10px 12px;border-left:3px solid #f0801c;background:var(--surface-2);border-radius:8px}
