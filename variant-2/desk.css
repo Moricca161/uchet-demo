@@ -485,3 +485,15 @@ dialog.version-box::backdrop{background:#10131a88;backdrop-filter:blur(5px)}
  #root .scroll table.igdi td.ig-acts .upkind>*{width:100%;min-height:42px}
 }
 @media(max-width:650px){dialog.version-box{padding:14px;gap:8px}.version-box button,.version-guide button.linkbtn{min-height:42px}.version-guide{align-items:flex-start}.version-guide>div{flex-basis:100%}.version-mini .linkbtn{min-height:32px}.version-row a{padding-block:10px}}
+
+.field-photo-tabs,.fp-actions,.fp-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.field-photo-tabs{margin:0 0 14px}
+.field-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:clamp(14px,3vw,26px);overflow-wrap:anywhere;max-width:900px;margin-bottom:24px}
+.field-photos h2{margin:0;font-size:18px}
+.field-photos .sub{line-height:1.55}
+.field-photos [role=status]:empty{display:none}
+.field-photos .fp-actions button,.field-photo-tabs button{min-height:42px;max-width:100%;height:auto;white-space:normal}
+.fp-row{border-top:1px solid #8884;padding-top:10px;justify-content:space-between}
+.fp-row span{flex:1;min-width:120px}
+.fp-row a{padding:10px 0}
+@media(max-width:540px){.field-photos .fp-actions button{width:100%;min-height:46px}.field-photo-tabs button{min-height:44px}}
