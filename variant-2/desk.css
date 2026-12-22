@@ -550,3 +550,16 @@ html body main .company-line .company-toggle button[aria-pressed=true]{color:#27
 main .company-toggle button[aria-pressed=false]:hover{background:#ff99311f}
 main .company-toggle button:focus-visible{outline:2px solid #5b97ef;outline-offset:1px}
 @media(max-width:640px){.company-toggle{width:100%;box-sizing:border-box;border-radius:25px}.company-line{margin-bottom:10px}main .company-toggle button{min-height:42px;padding:5px 3px;font-size:12px;border-radius:22px}}
+
+.xl-denied{display:none!important}
+details.xl-panel{display:block;width:min(100%,560px);margin:8px auto;color:inherit;text-align:left;overflow-wrap:anywhere;box-sizing:border-box;font:13px/1.45 system-ui}
+main details.xl-panel{margin:0 0 16px}
+.xl-panel summary{cursor:pointer;font-weight:650;color:inherit;padding:5px 8px;list-style-position:inside}
+#demo-badge details.xl-panel:not([open]){width:fit-content;margin:0 auto}
+.xl-inner{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;padding:12px;border:1px solid #9396a555;background:#8789990d;border-radius:14px}
+.xl-inner span,.xl-inner strong{flex:1 0 100%;min-width:0}
+.xl-note{font-weight:600}
+html body #demo-badge .xl-inner button,html body main .xl-inner button{padding:7px 12px;min-height:36px;border:1px solid #8a909c77!important;border-radius:12px;background:none!important;text-decoration:none;margin:0;color:inherit}
+html body .xl-inner button.xl-select.xl-select{background:#ffab5d!important;color:#221a12!important}
+.xl-inner [hidden]{display:none!important}
+.phone-dock:has(.xl-denied){display:flex!important}.phone-dock:has(.xl-denied)>*{flex:1 1 0;min-width:0}
