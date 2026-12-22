@@ -527,3 +527,16 @@ dialog.fp-viewer[open]{position:fixed;inset:0;display:grid;grid-template-rows:au
 .fp-prev{left:0}.fp-next{right:0}
 @media(max-width:540px){.fp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fp-tools{display:grid;grid-template-columns:1fr 1fr}.fp-tools button{min-height:44px;padding:6px;font-size:12px}.fp-links{padding:0 1px}.fp-links button.fp-remove,.fp-links a{font-size:11px}.fp-viewer footer{gap:6px}.fp-viewer footer>*{font-size:12px;padding:0 9px}}
 @media(max-width:540px){.field-photos .fp-actions button{width:100%;min-height:46px}.field-photo-tabs button{min-height:44px}}
+
+.xl-obj .xl-attach{padding:4px 9px;margin:3px 4px;line-height:1.35;height:auto;min-height:30px;font-size:12px}
+tr:has(.xl-attach) label.xl-upbtn{display:none!important}
+.upload-target[open]{margin:auto;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;width:min(410px,94vw);max-height:88dvh;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 50px #0004;text-align:left;background:var(--surface,Canvas);color:var(--text,CanvasText);font-size:14px}
+.upload-target::backdrop{background:#10141c80}
+.upload-target h2{margin:0 0 8px;font-size:18px}
+.upload-target label{display:grid;gap:6px;margin:18px 0}
+.upload-target select,.upload-choices select{max-width:100%;width:100%;min-width:0;min-height:40px}
+.upload-choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.upload-choices select{flex:1 1 190px}
+.upload-choices button,.upload-choices label.btnlike{white-space:normal;min-height:40px;height:auto}
+.upload-target .upload-choices{justify-content:flex-end}
+@media(max-width:540px){.xl-obj .xl-attach{min-height:40px}.upload-choices button,.upload-choices label.btnlike{min-height:44px}}
