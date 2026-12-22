@@ -404,10 +404,10 @@ html body #root main :is(input[type=search],input[placeholder^="Найти"]):no
 }
 @media(max-width:760px){
  html body #root header.top.phone-open{
-  background:radial-gradient(ellipse 52% 25% at 95% 16%,#258fd879,transparent),radial-gradient(ellipse 80% 47% at 4% 2%,#533cb396,transparent),linear-gradient(170deg,#1c2753,#121621 65%)!important
+  background:radial-gradient(ellipse 52% 25% at 95% 16%,#f0801c40,transparent),radial-gradient(ellipse 80% 47% at 4% 2%,#515f9dc9,transparent),linear-gradient(170deg,#222944,#15151a 65%)!important
  }
  html:not([data-theme=dark]) body #root header.top.phone-open{
-  background:radial-gradient(ellipse 65% 35% at 98% 20%,#8cdcf7ad,transparent),radial-gradient(ellipse 92% 43% at 5% 0%,#b4b2ffbc,transparent),linear-gradient(155deg,#e8efff,#fff3e8 70%,#d1e4ff)!important
+  background:radial-gradient(ellipse 65% 35% at 98% 20%,#f0801c3b,transparent),radial-gradient(ellipse 92% 43% at 5% 0%,#515f9d45,transparent),linear-gradient(155deg,#eef1ff,#fff6ed 70%,#e0e5fa)!important
  }
  #root header.phone-open nav a.phone-filtered,#root header.phone-open:has(.menu-search [role=status]) nav{display:none!important}
  #root header.phone-open .menu-search{order:-1;padding:0 0 12px}

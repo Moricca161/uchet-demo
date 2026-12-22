@@ -59,9 +59,17 @@
       background:#fff3c4;color:#5c4400;border:1px solid #e8cf6a;border-radius:6px;padding:3px 8px;opacity:.9;max-width:calc(100vw - 16px);box-sizing:border-box}
     #demo-badge button{font:inherit;line-height:inherit;display:inline;color:#1d4ed8;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
     #demo-badge button.fill{color:inherit;margin:0;text-decoration:underline dotted}
+    #demo-loader .motion{display:none}
+    @media(max-width:760px){
+      #demo-loader .brand{will-change:transform,opacity;-webkit-backface-visibility:hidden;transform-origin:center;animation-duration:2.4s;animation-delay:-.48s}
+      #demo-loader .brands{perspective:850px;isolation:isolate}
+    }
     @media (prefers-reduced-motion: reduce){
       #demo-loader .bar i{transition:none}
-      #demo-loader .brand{animation:none}
+      #demo-loader:not(.motion-on) .brands{display:flex;align-items:center;justify-content:center;gap:12px}
+      #demo-loader:not(.motion-on) .brand{position:static;animation:none;opacity:1;width:30%;padding:0}
+      #demo-loader:not(.motion-on) .brand-second{width:60%}
+      #demo-loader .motion{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:10px auto}
     }`
   document.head.appendChild(css)
   const loader = document.createElement('div')
@@ -72,7 +80,7 @@
     '<img class="brand brand-second" src="./logo/stroitech.svg?v=2" fetchpriority="high" alt=""></div>' +
     '<div class="load-info"><b>Учёт объектов</b>' +
     '<div class="bar" role="progressbar" aria-label="Загрузка приложения" aria-valuenow="0"><i></i></div>' +
-    '<button class="retry" type="button" hidden>Обновить страницу</button></div></div>'
+      '<button class="retry" type="button" hidden>Обновить страницу</button><button type="button" class="motion" aria-pressed="false">Включить вращение</button></div></div>'
   const bar = loader.querySelector('.bar')
   const retry = loader.querySelector('.retry')
   retry.onclick = () => location.reload()
@@ -87,7 +95,17 @@
   }
 
   const showLoader = () => document.body.appendChild(loader)
-  document.body ? showLoader() : document.addEventListener('DOMContentLoaded', showLoader)
+  const motion=loader.querySelector('.motion')
+  motion.onclick=()=>{
+    const active=loader.classList.toggle('motion-on')
+    motion.setAttribute('aria-pressed',String(active))
+    motion.textContent=active?'Остановить вращение':'Включить вращение'
+  }
+  if(document.body)showLoader()
+  else {
+    document.addEventListener('demo-body-ready',showLoader,{once:true})
+    document.addEventListener('DOMContentLoaded',()=>{if(!loader.isConnected&&!py)showLoader()},{once:true})
+  }
 
   // ---------- запуск Python ----------
   let py, handle
